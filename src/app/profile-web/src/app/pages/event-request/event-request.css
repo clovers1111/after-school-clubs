@@ -1,0 +1,87 @@
+.event-form {
+    display: grid;
+
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    backdrop-filter: blur(16px);
+    -websit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 0.7rem 0.5rem;
+        color: white;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+        font: inherit;
+    
+        input::placeholder,
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+        }
+    }
+    select option {
+        color: white;
+        background-color: #1e1b4b;
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+label {
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.request-header h1 {
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+    color: #ffffff;
+}
+
+.request-header p {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.submit-button {
+    color: white;
+
+    background:
+        linear-gradient(135deg, #4f46e5, #7c3aed);
+    border: 1px solid rgba(255, 255, 255, 0.15)
+}
+
+.submit-button:hover {
+    background: linear-gradient(135deg,#6366f1, #8b5cf6);
+}
+
+.clear-button {
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12)
+}
+
+.clear-button:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
