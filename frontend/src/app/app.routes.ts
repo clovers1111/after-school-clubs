@@ -1,30 +1,25 @@
 import { Routes } from '@angular/router';
 
-import { Home } from './pages/home/home'
-import { EventRequest } from './pages/event-request/event-request'
-import { MyEvents } from './pages/my-events/my-events';
-import { ClubEvents } from './pages/club-events/club-events';
-import { Calendar } from './pages/calendar/calendar';
+import { EventRequest } from './pages/event-request/event-request';
+import { Clubs } from './pages/clubs/clubs';
+import { Student } from './pages/student/student';
+import { AddClub } from './pages/add-club/add-club';
 
 export const routes: Routes = [
     {
         path: '',
-        component: Home
-    },
-    {
-        path: 'request-event',
         component: EventRequest
     },
     {
-        path: 'my-events',
-        component: MyEvents
+        path: 'clubs',
+        component: Clubs
     },
     {
-        path: 'club-events',
-        component: ClubEvents
+        path: 'student',
+        component: Student
     },
     {
-        path: 'calendar',
-        component: Calendar
-    }
+        path: 'add-club',
+        component: AddClub
+    },
 ];

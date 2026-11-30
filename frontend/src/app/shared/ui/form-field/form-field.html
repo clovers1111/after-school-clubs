@@ -1,0 +1,25 @@
+@let f = field();
+
+<label [for]="f.key">{{ f.label }}</label>
+
+@switch (f.type) {
+  @case ('textarea') {
+    <textarea
+      [id]="f.key"
+      [formControl]="control()"
+      [rows]="f.rows ?? 5"
+      [placeholder]="f.placeholder ?? ''"
+    ></textarea>
+  }
+  @case ('select') {
+    <select [id]="f.key" [formControl]="control()">
+      <option value="">{{ f.placeholder ?? 'Select an option' }}</option>
+      @for (option of f.options ?? []; track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+  }
+  @default {
+    <input [id]="f.key" [type]="f.type ?? 'text'" [formControl]="control()" [placeholder]="f.placeholder ?? ''">
+  }
+}

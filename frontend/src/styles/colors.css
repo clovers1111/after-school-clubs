@@ -1,0 +1,48 @@
+:root {
+    /* Brand */
+    --color-primary: #4f46e5;
+    --color-primary-hover: #6366f1;
+    --color-accent: #7c3aed;
+    --color-accent-hover: #8b5cf6;
+    --color-focus-ring: rgba(139, 92, 246, 0.15);
+    --color-danger: #f87171;
+    --color-success: #4ade80;
+
+    /* Page background */
+    --color-bg-base: #020617;
+    --color-bg-mid: #0f172a;
+    --color-bg-deep: #1e1b4b;
+    --color-bg-glow: #312e81;
+    --color-bg-shadow: #141619;
+
+    /* Text */
+    --color-text: #ffffff;
+    --color-text-secondary: rgba(255, 255, 255, 0.8);
+    --color-text-muted: rgba(255, 255, 255, 0.7);
+    --color-text-subtle: rgba(255, 255, 255, 0.6);
+    --color-text-placeholder: rgba(255, 255, 255, 0.4);
+    --color-text-disabled: rgba(255, 255, 255, 0.25);
+
+    /* Glass surfaces */
+    --color-surface: rgba(255, 255, 255, 0.07);
+    --color-surface-hover: rgba(255, 255, 255, 0.1);
+    --color-surface-active: rgba(255, 255, 255, 0.15);
+    --color-surface-sunken: rgba(0, 0, 0, 0.12);
+
+    /* Borders */
+    --color-border-subtle: rgba(255, 255, 255, 0.08);
+    --color-border: rgba(255, 255, 255, 0.12);
+    --color-border-strong: rgba(255, 255, 255, 0.15);
+    --color-border-focus: rgba(255, 255, 255, 0.8);
+
+    /* Shadows */
+    --color-shadow-soft: rgba(0, 0, 0, 0.08);
+    --color-shadow: rgba(0, 0, 0, 0.15);
+    --color-shadow-strong: rgba(0, 0, 0, 0.28);
+
+    /* Event types */
+    --color-event-meeting-bg: rgba(59, 130, 246, 0.3);
+    --color-event-meeting-border: rgba(96, 165, 250, 0.45);
+    --color-event-field-trip-bg: rgba(168, 85, 247, 0.3);
+    --color-event-field-trip-border: rgba(192, 132, 252, 0.45);
+}

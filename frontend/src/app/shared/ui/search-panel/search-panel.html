@@ -1,0 +1,21 @@
+<form class="search-panel" [formGroup]="form" (ngSubmit)="onSearch()">
+  @for (field of searchFields(); track field.key) {
+    <app-form-field [field]="field" [control]="control(field.key)" />
+  }
+
+  <app-form-field [field]="resultField()" [control]="resultControl" />
+
+  <div class="actions">
+    <button appButton type="submit" class="search-button">Search</button>
+    <button
+      appButton
+      variant="secondary"
+      type="button"
+      class="select-button"
+      [disabled]="!selectedResult()"
+      (click)="onSelect()"
+    >
+      Select
+    </button>
+  </div>
+</form>

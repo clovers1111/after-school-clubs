@@ -1,4 +1,10 @@
-<app-navbar></app-navbar>
-<main class="page-content">
+<app-navbar
+  class="app-nav"
+  [class.horizontal]="navOrientation === 'horizontal'"
+  brand="Event Manager"
+  [items]="navItems"
+  [orientation]="navOrientation"
+></app-navbar>
+<main class="page-content" [class.top-nav]="navOrientation === 'horizontal'">
   <router-outlet></router-outlet>
 </main>
