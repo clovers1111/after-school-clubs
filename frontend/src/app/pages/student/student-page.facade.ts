@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { catchError, finalize, Observable, of } from 'rxjs';
+import { catchError, finalize, Observable, of, tap } from 'rxjs';
 import { errorMessage, StudentApi } from '../../shared/api';
 import type { Student } from '../../shared/api';
 
@@ -18,6 +18,11 @@ export class StudentPageFacade {
     this._loading.set(true);
     this._error.set(null);
     return this.studentApi.findByLastName(lastName).pipe(
+      tap((students) => {
+        if (students.length === 0) {
+          this._error.set(`No students found with the last name "${lastName}".`);
+        }
+      }),
       catchError((error: unknown) => {
         this._error.set(`Could not find students named "${lastName}": ${errorMessage(error)}`);
         return of([]);

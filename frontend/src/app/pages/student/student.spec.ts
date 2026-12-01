@@ -100,4 +100,26 @@ describe('Student', () => {
 
     expect(el().querySelector('app-status-message[data-kind="error"]')?.textContent).toContain('DB down');
   });
+
+  it('shows an error when no students match the last name', async () => {
+    await searchFor('Nobody');
+    http.expectOne((req) => req.url === `${API}/students`).flush([]);
+    await fixture.whenStable();
+
+    expect(el().querySelector('app-status-message[data-kind="error"]')?.textContent).toContain(
+      'No students found with the last name "Nobody"',
+    );
+  });
+
+  it('clears the error after a successful search', async () => {
+    await searchFor('Nobody');
+    http.expectOne((req) => req.url === `${API}/students`).flush([]);
+    await fixture.whenStable();
+
+    await searchFor('Smith');
+    http.expectOne((req) => req.url === `${API}/students`).flush([{ id: 3, grade: 9 }]);
+    await fixture.whenStable();
+
+    expect(el().querySelector('app-status-message')).toBeNull();
+  });
 });
