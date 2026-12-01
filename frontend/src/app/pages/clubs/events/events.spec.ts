@@ -4,7 +4,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import type { FindEventResponse } from '../../../shared/api';
 import { Events } from './events';
 
-const API = 'http://127.0.0.1:5000/v1';
+const API = 'http://127.0.0.1:5050/v1';
 
 describe('Events', () => {
   let fixture: ComponentFixture<Events>;

@@ -3,7 +3,7 @@ import { inject, InjectionToken } from '@angular/core';
 import { Observable } from 'rxjs';
 
 export const API_BASE_URL = new InjectionToken<string>('API_BASE_URL', {
-  factory: () => 'http://127.0.0.1:5000',
+  factory: () => 'http://127.0.0.1:5050',
 });
 
 type QueryValue = string | number | boolean;

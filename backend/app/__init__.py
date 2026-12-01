@@ -68,4 +68,4 @@ def init_app(config: DatabaseConfig):
     app.register_blueprint(EventController.create_event_controller_bp(event_repository))
 
 
-    app.run(debug=True)
+    app.run(port=5050, debug=True)

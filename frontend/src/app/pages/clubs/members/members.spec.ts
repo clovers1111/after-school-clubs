@@ -4,7 +4,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import type { FindClubAdvisorResponse, FindClubMemberResponse } from '../../../shared/api';
 import { Members } from './members';
 
-const API = 'http://127.0.0.1:5000/v1';
+const API = 'http://127.0.0.1:5050/v1';
 
 describe('Members', () => {
   let fixture: ComponentFixture<Members>;
