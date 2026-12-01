@@ -24,7 +24,7 @@ describe('ClubFacade', () => {
     facade.loadAll();
     expect(facade.loading()).toBe(true);
 
-    const req = http.expectOne('http://127.0.0.1:5050/v1/clubs');
+    const req = http.expectOne('http://127.0.0.1:5000/v1/clubs');
     expect(req.request.method).toBe('GET');
     req.flush(clubs);
 
@@ -35,7 +35,7 @@ describe('ClubFacade', () => {
 
   it('exposes the error and keeps existing clubs when the request fails', () => {
     facade.loadAll();
-    http.expectOne('http://127.0.0.1:5050/v1/clubs').flush('boom', { status: 500, statusText: 'Server Error' });
+    http.expectOne('http://127.0.0.1:5000/v1/clubs').flush('boom', { status: 500, statusText: 'Server Error' });
 
     expect(facade.error()).toBeTruthy();
     expect(facade.loading()).toBe(false);

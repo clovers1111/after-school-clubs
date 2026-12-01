@@ -32,7 +32,7 @@ Update backend/config.ini with your database credentials.
    ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:3307:mysql.cs.uky.edu:3306 YOUR_SSH_USERNAME@rose.cs.uky.edu
    ```
 
-2. In a second terminal, run Flask from the repo root. In `backend/config.ini`, use `host = 127.0.0.1` and `port = 3307` with your MySQL credentials and database name. Flask listens on port `5050`.
+2. In a second terminal, run Flask from the repo root. In `backend/config.ini`, use `host = 127.0.0.1` and `port = 3307` with your MySQL credentials and database name. Flask listens on port `5000`.
 
    ```powershell
    python -B .\backend\app\main.py
@@ -50,6 +50,6 @@ Update backend/config.ini with your database credentials.
 4. In a separate terminal, test Flask and MySQL. The first command should return `404 Not Found`, which confirms Flask is reachable without querying MySQL. The second should return `200 OK` with JSON if Flask can query MySQL.
 
    ```powershell
-   curl.exe --noproxy "*" -i --connect-timeout 3 http://127.0.0.1:5050/
-   curl.exe --noproxy "*" -i --max-time 15 "http://127.0.0.1:5050/v1/clubs?year=2026"
+   curl.exe --noproxy "*" -i --connect-timeout 3 http://127.0.0.1:5000/
+   curl.exe --noproxy "*" -i --max-time 15 "http://127.0.0.1:5000/v1/clubs?year=2026"
    ```
