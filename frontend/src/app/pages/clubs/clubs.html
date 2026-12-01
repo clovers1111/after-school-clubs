@@ -22,6 +22,18 @@
 
     @if (selectedClub(); as club) {
       <h1>{{ club.name }}</h1>
+      @if (club.advisors; as advisors) {
+        @if (advisors.length) {
+          <h2>Advisors</h2>
+          <ul>
+            @for (advisor of advisors; track advisor.faculty_id + ':' + advisor.start_date + ':' + advisor.end_date) {
+              <li>{{ advisor.first_name }} {{ advisor.last_name }} ({{ advisor.start_date }} to {{ advisor.end_date }})</li>
+            }
+          </ul>
+        } @else {
+          <p>No advisor for the selected year.</p>
+        }
+      }
 
       @switch (activeSection()) {
         @case ('events') {

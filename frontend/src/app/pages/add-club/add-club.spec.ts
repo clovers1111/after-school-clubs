@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AddClub } from './add-club';
 
-const API = 'http://localhost:5000/v1';
+const API = 'http://127.0.0.1:5050/v1';
 
 describe('AddClub', () => {
   let fixture: ComponentFixture<AddClub>;

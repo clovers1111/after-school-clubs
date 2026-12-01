@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, request
 from sqlalchemy import URL
 from flask_sqlalchemy import SQLAlchemy
 from configuration.DatabaseConfig import DatabaseConfig
@@ -22,6 +22,19 @@ ENGINE_CONFIG_KEY = "SQLALCHEMY_ENGINE_OPTIONS"
 
 def init_app(config: DatabaseConfig):
     app = Flask(__name__)
+
+    @app.after_request
+    def allow_angular_development_origin(response):
+        if request.path.startswith("/v1/"):
+            response.vary.add("Origin")
+            origin = request.headers.get("Origin")
+            if origin == "http://localhost:4200":
+                response.headers["Access-Control-Allow-Origin"] = origin
+                if request.method == "OPTIONS":
+                    response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+                    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+        return response
+
     # add config
     url = URL.create(
         drivername=config.driver,
@@ -48,8 +61,10 @@ def init_app(config: DatabaseConfig):
     student_repository = StudentRepository(db.session)
 
 
-    club_bp = ClubController.create_club_controller_bp(club_repository)
-    app.register_blueprint(club_bp)
+    app.register_blueprint(ClubController.create_club_controller_bp(club_repository))
+    app.register_blueprint(ClubController.create_student_controller_bp(student_repository))
+    app.register_blueprint(ClubController.create_faculty_controller_bp(faculty_repository))
+    app.register_blueprint(ClubController.create_advisor_controller_bp(advisor_repository))
 
 
-    app.run(debug=True)
+    app.run(host="127.0.0.1", port=5050, debug=True)

@@ -3,7 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import scoped_session
 
 from domain.TablesConstants import TablesConstants
-from entity import FacultyEntity
+from entity.FacultyEntity import FacultyEntity
 
 class FacultyRepository:
 

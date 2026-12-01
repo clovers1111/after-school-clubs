@@ -5,7 +5,7 @@ import { provideRouter } from '@angular/router';
 const CURRENT_YEAR = String(new Date().getFullYear());
 import { Clubs } from './clubs';
 
-const API = 'http://localhost:5000/v1';
+const API = 'http://127.0.0.1:5050/v1';
 
 describe('Clubs', () => {
   let fixture: ComponentFixture<Clubs>;
