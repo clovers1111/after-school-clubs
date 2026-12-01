@@ -8,6 +8,6 @@ export class FacultyApi extends ApiClient {
   protected readonly resourcePath = 'faculty';
 
   findAll(): Observable<FindFacultyResponse[]> {
-    return this.get<FindFacultyResponse[]>();
+    return this.get<FindFacultyResponse[]>(`v1/${this.resourcePath}`);
   }
 }

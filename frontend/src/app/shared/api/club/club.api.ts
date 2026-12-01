@@ -8,14 +8,14 @@ export class ClubApi extends ApiClient {
   protected readonly resourcePath = 'clubs';
 
   findAll(): Observable<FindClubResponse[]> {
-    return this.get<FindClubResponse[]>();
+    return this.get<FindClubResponse[]>(`v1/${this.resourcePath}`);
   }
 
   findByYear(year: number): Observable<FindClubByYearResponse[]> {
-    return this.get<FindClubByYearResponse[]>('', { year });
+    return this.get<FindClubByYearResponse[]>(`v1/${this.resourcePath}`, { year });
   }
 
   create(club: FindClubResponse): Observable<FindClubResponse> {
-    return this.post<FindClubResponse>('create', club);
+    return this.post<FindClubResponse>(`v1/${this.resourcePath}/create`, club);
   }
 }

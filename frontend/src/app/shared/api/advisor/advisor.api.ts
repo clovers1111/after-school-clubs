@@ -8,14 +8,14 @@ export class AdvisorApi extends ApiClient {
   protected readonly resourcePath = 'advisors';
 
   findAll(): Observable<FindAdvisorResponse[]> {
-    return this.get<FindAdvisorResponse[]>();
+    return this.get<FindAdvisorResponse[]>(`v1/${this.resourcePath}`);
   }
 
   findByClub(clubName: string, year: number): Observable<FindClubAdvisorResponse[]> {
-    return this.get<FindClubAdvisorResponse[]>('find', { club_name: clubName, year });
+    return this.get<FindClubAdvisorResponse[]>(`v1/${this.resourcePath}/find`, { club_name: clubName, year });
   }
 
   create(advisor: FindAdvisorResponse): Observable<FindAdvisorResponse> {
-    return this.post<FindAdvisorResponse>('create', advisor);
+    return this.post<FindAdvisorResponse>(`v1/${this.resourcePath}/create`, advisor);
   }
 }

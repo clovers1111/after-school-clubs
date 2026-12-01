@@ -8,10 +8,10 @@ export class StudentApi extends ApiClient {
   protected readonly resourcePath = 'students';
 
   findAll(): Observable<FindStudentResponse[]> {
-    return this.get<FindStudentResponse[]>();
+    return this.get<FindStudentResponse[]>(`v1/${this.resourcePath}`);
   }
 
   findByLastName(lastName: string): Observable<FindStudentResponse[]> {
-    return this.get<FindStudentResponse[]>('', { last_name: lastName });
+    return this.get<FindStudentResponse[]>(`v1/${this.resourcePath}/find`, { last_name: lastName });
   }
 }

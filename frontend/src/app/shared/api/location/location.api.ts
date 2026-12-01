@@ -8,6 +8,6 @@ export class LocationApi extends ApiClient {
   protected readonly resourcePath = 'locations';
 
   findAll(): Observable<FindLocationResponse[]> {
-    return this.get<FindLocationResponse[]>();
+    return this.get<FindLocationResponse[]>(`v1/${this.resourcePath}`);
   }
 }

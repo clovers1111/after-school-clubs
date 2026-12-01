@@ -8,10 +8,10 @@ export class MembershipApi extends ApiClient {
   protected readonly resourcePath = 'memberships';
 
   findAll(): Observable<FindMembershipResponse[]> {
-    return this.get<FindMembershipResponse[]>();
+    return this.get<FindMembershipResponse[]>(`v1/${this.resourcePath}`);
   }
 
   findByClub(clubName: string, year: number): Observable<FindClubMemberResponse[]> {
-    return this.get<FindClubMemberResponse[]>('find', { club_name: clubName, year });
+    return this.get<FindClubMemberResponse[]>(`v1/${this.resourcePath}/find`, { club_name: clubName, year });
   }
 }

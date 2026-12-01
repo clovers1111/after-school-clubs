@@ -26,6 +26,18 @@ describe('Clubs', () => {
     results.dispatchEvent(new Event('change'));
     await fixture.whenStable();
     el().querySelector<HTMLButtonElement>('.select-button')!.click();
+    fixture.detectChanges();
+
+    // Events is the default section and loads its own data for the selected club.
+    const club = clubIndex === 0 ? 'Chess' : 'Robotics';
+    http
+      .expectOne(
+        (req) =>
+          req.url === `${API}/events/find` &&
+          req.params.get('club_name') === club &&
+          req.params.get('year') === CURRENT_YEAR,
+      )
+      .flush([]);
     await fixture.whenStable();
   };
 

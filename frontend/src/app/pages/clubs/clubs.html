@@ -24,7 +24,7 @@
       <h1>{{ club.name }}</h1>
       @switch (activeSection()) {
         @case ('events') {
-          <app-events [clubName]="club.name" />
+          <app-events [clubName]="club.name" [year]="searchedYear()" />
         }
         @case ('members') {
           <app-members [clubName]="club.name" [year]="searchedYear()" />
