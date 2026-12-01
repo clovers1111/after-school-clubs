@@ -1,7 +1,7 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { catchError, finalize, Observable, of, tap } from 'rxjs';
 import { errorMessage, StudentApi } from '../../shared/api';
-import type { Student } from '../../shared/api';
+import type { FindStudentResponse } from '../../shared/api';
 
 @Injectable()
 export class StudentPageFacade {
@@ -14,7 +14,7 @@ export class StudentPageFacade {
   readonly error = this._error.asReadonly();
 
   /** Never errors: on failure it reports through `error` and emits an empty list. */
-  searchByLastName(lastName: string): Observable<Student[]> {
+  searchByLastName(lastName: string): Observable<FindStudentResponse[]> {
     this._loading.set(true);
     this._error.set(null);
     return this.studentApi.findByLastName(lastName).pipe(

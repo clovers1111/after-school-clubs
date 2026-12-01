@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import type { Student as StudentRecord } from '../../shared/api';
+import type { FindStudentResponse } from '../../shared/api';
 import { Navbar, SearchPanel, StatusMessage } from '../../shared/ui';
 import type { NavItem, RequestField } from '../../shared/ui';
 import { JoinClub } from './join-club/join-club';
@@ -29,8 +29,8 @@ export class Student {
     { key: 'lastName', label: 'Search by last name', placeholder: 'Enter last name', required: true },
   ];
 
-  protected readonly students = signal<StudentRecord[]>([]);
-  protected readonly selectedStudent = signal<StudentRecord | null>(null);
+  protected readonly students = signal<FindStudentResponse[]>([]);
+  protected readonly selectedStudent = signal<FindStudentResponse | null>(null);
   protected readonly activeSection = signal<StudentSection>('view-clubs');
 
   protected readonly navItems = computed<NavItem[]>(() => {
@@ -43,7 +43,7 @@ export class Student {
     this.facade.searchByLastName(criteria['lastName'].trim()).subscribe((students) => this.students.set(students));
   }
 
-  protected onStudentSelected(student: StudentRecord): void {
+  protected onStudentSelected(student: FindStudentResponse): void {
     this.selectedStudent.set(student);
     this.activeSection.set('view-clubs');
   }

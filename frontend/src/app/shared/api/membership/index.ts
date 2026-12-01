@@ -1,2 +1,2 @@
 export { MembershipApi } from './membership.api';
-export type { Membership } from './membership.model';
+export type { FindClubMemberResponse, FindMembershipResponse } from './membership.model';

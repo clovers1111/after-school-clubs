@@ -5,7 +5,7 @@ import { provideRouter } from '@angular/router';
 const CURRENT_YEAR = String(new Date().getFullYear());
 import { Clubs } from './clubs';
 
-const API = 'http://localhost:5000/v1';
+const API = 'http://127.0.0.1:5050/v1';
 
 describe('Clubs', () => {
   let fixture: ComponentFixture<Clubs>;
@@ -26,6 +26,18 @@ describe('Clubs', () => {
     results.dispatchEvent(new Event('change'));
     await fixture.whenStable();
     el().querySelector<HTMLButtonElement>('.select-button')!.click();
+    fixture.detectChanges();
+
+    // Events is the default section and loads its own data for the selected club.
+    const club = clubIndex === 0 ? 'Chess' : 'Robotics';
+    http
+      .expectOne(
+        (req) =>
+          req.url === `${API}/events/find` &&
+          req.params.get('club_name') === club &&
+          req.params.get('year') === CURRENT_YEAR,
+      )
+      .flush([]);
     await fixture.whenStable();
   };
 
@@ -61,6 +73,11 @@ describe('Clubs', () => {
     await searchAndSelect(0);
 
     sectionButtons()[1].click();
+    fixture.detectChanges();
+
+    // Members loads its own data for the selected club.
+    http.expectOne((req) => req.url === `${API}/advisors/find` && req.params.get('club_name') === 'Chess' && req.params.get('year') === CURRENT_YEAR).flush([]);
+    http.expectOne((req) => req.url === `${API}/memberships/find` && req.params.get('club_name') === 'Chess' && req.params.get('year') === CURRENT_YEAR).flush([]);
     await fixture.whenStable();
 
     expect(el().querySelector('app-members')).toBeTruthy();

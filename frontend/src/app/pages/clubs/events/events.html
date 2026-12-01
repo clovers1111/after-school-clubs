@@ -1,1 +1,12 @@
-<p>events works!</p>
+<section class="events-section">
+  <h2>Events</h2>
+  @if (events.error(); as error) {
+    <app-status-message [message]="'Could not load events: ' + loadError(error)" />
+  } @else {
+    <app-selectable-table
+      [columns]="eventColumns"
+      [rows]="events.value()"
+      [emptyMessage]="events.isLoading() ? 'Loading events…' : 'No events for this club in ' + year() + '.'"
+    />
+  }
+</section>

@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import type { Club } from '../../shared/api';
+import type { FindClubByYearResponse } from '../../shared/api';
 import { Navbar, SearchPanel, StatusMessage } from '../../shared/ui';
 import type { NavItem, RequestField } from '../../shared/ui';
 import { ClubsFacade } from './clubs.facade';
@@ -39,8 +39,10 @@ export class Clubs {
     },
   ];
 
-  protected readonly clubs = signal<Club[]>([]);
-  protected readonly selectedClub = signal<Club | null>(null);
+  protected readonly clubs = signal<FindClubByYearResponse[]>([]);
+  protected readonly selectedClub = signal<FindClubByYearResponse | null>(null);
+  /** Year of the search that produced the current results. */
+  protected readonly searchedYear = signal(Number(YEARS[0]));
   protected readonly activeSection = signal<ClubSection>('events');
 
   protected readonly navItems = computed<NavItem[]>(() => {
@@ -49,11 +51,13 @@ export class Clubs {
   });
 
   protected onSearched(criteria: Record<string, string>): void {
+    const year = Number(criteria['year']);
     this.selectedClub.set(null);
-    this.facade.searchByYear(Number(criteria['year'])).subscribe((clubs) => this.clubs.set(clubs));
+    this.searchedYear.set(year);
+    this.facade.searchByYear(year).subscribe((clubs) => this.clubs.set(clubs));
   }
 
-  protected onClubSelected(club: Club): void {
+  protected onClubSelected(club: FindClubByYearResponse): void {
     this.selectedClub.set(club);
     this.activeSection.set('events');
   }

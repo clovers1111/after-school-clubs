@@ -1,0 +1,15 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.members-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.members-section h2 {
+    margin: 0;
+}

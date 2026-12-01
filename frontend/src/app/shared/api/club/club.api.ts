@@ -1,21 +1,21 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiClient } from '../api-client';
-import type { Club } from './club.model';
+import type { FindClubByYearResponse, FindClubResponse } from './club.model';
 
 @Injectable({ providedIn: 'root' })
 export class ClubApi extends ApiClient {
   protected readonly resourcePath = 'clubs';
 
-  findAll(): Observable<Club[]> {
-    return this.get<Club[]>();
+  findAll(): Observable<FindClubResponse[]> {
+    return this.get<FindClubResponse[]>(`v1/${this.resourcePath}`);
   }
 
-  findByYear(year: number): Observable<Club[]> {
-    return this.get<Club[]>('', { year });
+  findByYear(year: number): Observable<FindClubByYearResponse[]> {
+    return this.get<FindClubByYearResponse[]>(`v1/${this.resourcePath}`, { year });
   }
 
-  create(club: Club): Observable<Club> {
-    return this.post<Club>('', club);
+  create(club: FindClubResponse): Observable<FindClubResponse> {
+    return this.post<FindClubResponse>(`v1/${this.resourcePath}/create`, club);
   }
 }

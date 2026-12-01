@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import type { Student } from '../../../shared/api';
+import type { FindStudentResponse } from '../../../shared/api';
 
 @Component({
   imports: [],
@@ -8,5 +8,5 @@ import type { Student } from '../../../shared/api';
   templateUrl: './upcoming-events.html',
 })
 export class UpcomingEvents {
-  readonly student = input.required<Student>();
+  readonly student = input.required<FindStudentResponse>();
 }

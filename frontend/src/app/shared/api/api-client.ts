@@ -3,7 +3,7 @@ import { inject, InjectionToken } from '@angular/core';
 import { Observable } from 'rxjs';
 
 export const API_BASE_URL = new InjectionToken<string>('API_BASE_URL', {
-  factory: () => 'http://localhost:5000/v1',
+  factory: () => 'http://127.0.0.1:5050',
 });
 
 type QueryValue = string | number | boolean;
@@ -13,10 +13,7 @@ export abstract class ApiClient {
   protected readonly http = inject(HttpClient);
   private readonly baseUrl = inject(API_BASE_URL);
 
-  /** Resource segment appended to the base URL, e.g. 'clubs'. */
-  protected abstract readonly resourcePath: string;
-
-  protected get<T>(path = '', params?: QueryParams): Observable<T> {
+  protected get<T>(path: string, params?: QueryParams): Observable<T> {
     return this.http.get<T>(this.url(path), { params });
   }
 
@@ -36,10 +33,8 @@ export abstract class ApiClient {
     return this.http.delete<T>(this.url(path));
   }
 
+  /** `path` is the full versioned path, e.g. 'v1/clubs/find'. */
   private url(path: string): string {
-    return [this.baseUrl.replace(/\/+$/, ''), this.resourcePath, path]
-      .map((segment, i) => (i === 0 ? segment : segment.replace(/^\/+|\/+$/g, '')))
-      .filter(Boolean)
-      .join('/');
+    return `${this.baseUrl.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;
   }
 }

@@ -1,4 +1,4 @@
-export interface Event {
+export interface FindEventResponse {
   club_name: string;
   /** ISO 8601 date-time. */
   start_time: string;

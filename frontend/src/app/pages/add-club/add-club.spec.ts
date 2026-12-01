@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AddClub } from './add-club';
 
-const API = 'http://localhost:5000/v1';
+const API = 'http://127.0.0.1:5050/v1';
 
 describe('AddClub', () => {
   let fixture: ComponentFixture<AddClub>;
@@ -47,12 +47,12 @@ describe('AddClub', () => {
   it('creates the club, assigns the advisor for the current year, and clears the form', async () => {
     await fillAndSubmit('Chess', '7');
 
-    const clubReq = http.expectOne(`${API}/clubs`);
+    const clubReq = http.expectOne(`${API}/clubs/create`);
     expect(clubReq.request.method).toBe('POST');
     expect(clubReq.request.body).toEqual({ name: 'Chess' });
     clubReq.flush({ name: 'Chess' });
 
-    const advisorReq = http.expectOne(`${API}/advisors`);
+    const advisorReq = http.expectOne(`${API}/advisors/create`);
     expect(advisorReq.request.body).toEqual({
       faculty_id: 7,
       club_name: 'Chess',
@@ -69,7 +69,7 @@ describe('AddClub', () => {
   it('shows the API error and keeps the inputs when creation fails', async () => {
     await fillAndSubmit('Chess', '7');
 
-    http.expectOne(`${API}/clubs`).flush('Club already exists', { status: 409, statusText: 'Conflict' });
+    http.expectOne(`${API}/clubs/create`).flush('Club already exists', { status: 409, statusText: 'Conflict' });
     await fixture.whenStable();
 
     expect(el().querySelector('app-status-message[data-kind="error"]')?.textContent).toContain('Club already exists');

@@ -1,2 +1,2 @@
 export { LocationApi } from './location.api';
-export type { Location } from './location.model';
+export type { FindLocationResponse } from './location.model';

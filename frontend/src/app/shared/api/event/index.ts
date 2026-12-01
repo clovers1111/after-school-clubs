@@ -1,2 +1,2 @@
 export { EventApi } from './event.api';
-export type { Event } from './event.model';
+export type { FindEventResponse } from './event.model';

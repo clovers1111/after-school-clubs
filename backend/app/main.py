@@ -1,5 +1,5 @@
 from configuration import DatabaseConfig as dbConfig
-from app import init_app
+from __init__ import init_app
 import logging
 
 logging.basicConfig(
