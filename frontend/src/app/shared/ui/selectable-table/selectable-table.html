@@ -1,0 +1,33 @@
+<div class="table-scroll" [style.max-height]="maxHeight()">
+  <table [attr.aria-multiselectable]="selectable() || null">
+    <thead>
+      <tr>
+        @for (column of columns(); track column.key) {
+          <th scope="col">{{ column.header }}</th>
+        }
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (row of rows(); track $index) {
+        <tr
+          [class.selectable]="selectable()"
+          [class.selected]="isSelected(row)"
+          [attr.tabindex]="selectable() ? 0 : null"
+          [attr.aria-selected]="selectable() ? isSelected(row) : null"
+          (click)="toggle(row)"
+          (keydown.enter)="toggle(row)"
+          (keydown.space)="$event.preventDefault(); toggle(row)"
+        >
+          @for (column of columns(); track column.key) {
+            <td>{{ cell(row, column) }}</td>
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td class="empty" [attr.colspan]="columns().length">{{ emptyMessage() }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

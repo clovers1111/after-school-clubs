@@ -1,0 +1,25 @@
+.app-nav {
+    position: fixed;
+    z-index: 10;
+    top: 1rem;
+    left: 1rem;
+    bottom: 1rem;
+    width: 240px;
+}
+
+.app-nav.horizontal {
+    right: 1rem;
+    bottom: auto;
+    width: auto;
+}
+
+.page-content {
+    margin-left: 270px;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.page-content.top-nav {
+    margin-left: 0;
+    padding-top: 7.5rem;
+}

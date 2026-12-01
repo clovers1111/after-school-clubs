@@ -1,0 +1,42 @@
+<div class="student-page">
+  <app-navbar
+    class="student-sidebar"
+    [items]="navItems()"
+    [activeId]="activeSection()"
+    (itemSelected)="onSectionSelected($event)"
+  >
+    <!-- DEFECT: results show only the student ID. The backend should join Student with Person and return names. -->
+    <app-search-panel
+      [searchFields]="searchFields"
+      resultsLabel="Student"
+      labelKey="id"
+      [results]="students()"
+      (searched)="onSearched($event)"
+      (resultSelected)="onStudentSelected($event)"
+    />
+  </app-navbar>
+
+  <section class="student-content">
+    @if (facade.error(); as error) {
+      <app-status-message [message]="error" />
+    }
+
+    @if (selectedStudent(); as student) {
+      <h1>Student #{{ student.id }}</h1>
+
+      @switch (activeSection()) {
+        @case ('view-clubs') {
+          <app-view-clubs [student]="student" />
+        }
+        @case ('upcoming-events') {
+          <app-upcoming-events [student]="student" />
+        }
+        @case ('join-club') {
+          <app-join-club [student]="student" />
+        }
+      }
+    } @else {
+      <p class="placeholder">Search a last name and select a student to get started.</p>
+    }
+  </section>
+</div>

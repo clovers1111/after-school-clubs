@@ -1,0 +1,57 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import type { Student as StudentRecord } from '../../shared/api';
+import { Navbar, SearchPanel, StatusMessage } from '../../shared/ui';
+import type { NavItem, RequestField } from '../../shared/ui';
+import { JoinClub } from './join-club/join-club';
+import { StudentPageFacade } from './student-page.facade';
+import { UpcomingEvents } from './upcoming-events/upcoming-events';
+import { ViewClubs } from './view-clubs/view-clubs';
+
+const SECTIONS = [
+  { id: 'view-clubs', label: 'View Clubs' },
+  { id: 'upcoming-events', label: 'Upcoming Events' },
+  { id: 'join-club', label: 'Join Club' },
+] as const;
+
+type StudentSection = (typeof SECTIONS)[number]['id'];
+
+@Component({
+  imports: [Navbar, SearchPanel, StatusMessage, ViewClubs, UpcomingEvents, JoinClub],
+  providers: [StudentPageFacade],
+  selector: 'app-student',
+  styleUrl: './student.css',
+  templateUrl: './student.html',
+})
+export class Student {
+  protected readonly facade = inject(StudentPageFacade);
+
+  protected readonly searchFields: RequestField[] = [
+    { key: 'lastName', label: 'Search by last name', placeholder: 'Enter last name', required: true },
+  ];
+
+  protected readonly students = signal<StudentRecord[]>([]);
+  protected readonly selectedStudent = signal<StudentRecord | null>(null);
+  protected readonly activeSection = signal<StudentSection>('view-clubs');
+
+  protected readonly navItems = computed<NavItem[]>(() => {
+    const disabled = this.selectedStudent() === null;
+    return SECTIONS.map((section) => ({ ...section, disabled }));
+  });
+
+  protected onSearched(criteria: Record<string, string>): void {
+    this.selectedStudent.set(null);
+    this.facade.searchByLastName(criteria['lastName'].trim()).subscribe((students) => this.students.set(students));
+  }
+
+  protected onStudentSelected(student: StudentRecord): void {
+    this.selectedStudent.set(student);
+    this.activeSection.set('view-clubs');
+  }
+
+  protected onSectionSelected(id: string): void {
+    const section = SECTIONS.find((s) => s.id === id);
+    if (section) {
+      this.activeSection.set(section.id);
+    }
+  }
+}

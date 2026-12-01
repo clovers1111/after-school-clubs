@@ -1,0 +1,41 @@
+<div class="clubs-page">
+  <app-navbar
+    class="clubs-sidebar"
+    [items]="navItems()"
+    [activeId]="activeSection()"
+    (itemSelected)="onSectionSelected($event)"
+  >
+    <app-search-panel
+      [searchFields]="searchFields"
+      resultsLabel="Club"
+      labelKey="name"
+      [results]="clubs()"
+      (searched)="onSearched($event)"
+      (resultSelected)="onClubSelected($event)"
+    />
+  </app-navbar>
+
+  <section class="club-content">
+    @if (facade.error(); as error) {
+      <app-status-message [message]="error" />
+    }
+
+    @if (selectedClub(); as club) {
+      <h1>{{ club.name }}</h1>
+
+      @switch (activeSection()) {
+        @case ('events') {
+          <app-events [club]="club" />
+        }
+        @case ('members') {
+          <app-members [club]="club" />
+        }
+        @case ('schedule-event') {
+          <app-schedule-event [club]="club" />
+        }
+      }
+    } @else {
+      <p class="placeholder">Search a year and select a club to get started.</p>
+    }
+  </section>
+</div>

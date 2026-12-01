@@ -1,0 +1,15 @@
+<form class="request-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  @for (field of fields(); track field.key) {
+    <app-form-field [field]="field" [control]="control(field.key)" />
+  }
+
+  <div class="form-actions">
+    <button appButton variant="secondary" type="button" class="clear-button" (click)="reset()">
+      {{ clearLabel() }}
+    </button>
+
+    <button appButton type="submit" class="submit-button">
+      {{ submitLabel() }}
+    </button>
+  </div>
+</form>

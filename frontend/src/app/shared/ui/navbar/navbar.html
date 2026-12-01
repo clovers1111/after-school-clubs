@@ -1,0 +1,29 @@
+<nav class="navbar" [class.horizontal]="orientation() === 'horizontal'">
+  @if (brand()) {
+    <a class="brand" [routerLink]="brandRoute()">{{ brand() }}</a>
+  }
+
+  <ng-content />
+
+  <div class="nav-links">
+    @for (item of items(); track item.id) {
+      @if (item.route && !item.disabled) {
+        <a appButton variant="ghost" class="nav-item" [routerLink]="item.route" routerLinkActive="active">
+          {{ item.label }}
+        </a>
+      } @else {
+        <button
+          appButton
+          variant="ghost"
+          type="button"
+          class="nav-item"
+          [class.active]="item.id === activeId() && !item.disabled"
+          [disabled]="item.disabled"
+          (click)="itemSelected.emit(item.id)"
+        >
+          {{ item.label }}
+        </button>
+      }
+    }
+  </div>
+</nav>

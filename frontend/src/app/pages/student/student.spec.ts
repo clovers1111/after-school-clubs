@@ -1,0 +1,125 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { Student } from './student';
+
+const API = 'http://localhost:5000/v1';
+
+describe('Student', () => {
+  let fixture: ComponentFixture<Student>;
+  let http: HttpTestingController;
+
+  const el = (): HTMLElement => fixture.nativeElement;
+  const sectionButtons = (): HTMLButtonElement[] => Array.from(el().querySelectorAll('button.nav-item'));
+  const searchFor = async (lastName: string) => {
+    const input = el().querySelector<HTMLInputElement>('input#lastName')!;
+    input.value = lastName;
+    input.dispatchEvent(new Event('input'));
+    el().querySelector<HTMLButtonElement>('.search-button')!.click();
+    await fixture.whenStable();
+  };
+
+  const searchAndSelect = async (studentIndex: number) => {
+    await searchFor('  Smith ');
+    http
+      .expectOne((req) => req.url === `${API}/students` && req.params.get('last_name') === 'Smith')
+      .flush([
+        { id: 3, grade: 9 },
+        { id: 8, grade: 11 },
+      ]);
+    await fixture.whenStable();
+
+    const results = el().querySelector<HTMLSelectElement>('select#searchResult')!;
+    results.value = String(studentIndex);
+    results.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    el().querySelector<HTMLButtonElement>('.select-button')!.click();
+    await fixture.whenStable();
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Student],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Student);
+    http = TestBed.inject(HttpTestingController);
+    await fixture.whenStable();
+  });
+
+  afterEach(() => http.verify());
+
+  it('disables the section buttons until a student is selected', () => {
+    expect(sectionButtons().map((b) => b.textContent?.trim())).toEqual(['View Clubs', 'Upcoming Events', 'Join Club']);
+    expect(sectionButtons().every((b) => b.disabled)).toBe(true);
+    expect(el().querySelector('.placeholder')).toBeTruthy();
+  });
+
+  it('does not search without a last name', async () => {
+    await searchFor('');
+
+    http.expectNone((req) => req.url === `${API}/students`);
+  });
+
+  it('enables the sections and shows View Clubs for the selected student', async () => {
+    await searchAndSelect(1);
+
+    expect(sectionButtons().every((b) => !b.disabled)).toBe(true);
+    expect(el().querySelector('.student-content h1')?.textContent).toBe('Student #8');
+    expect(el().querySelector('app-view-clubs')).toBeTruthy();
+    expect(sectionButtons()[0].classList).toContain('active');
+  });
+
+  it('switches sections when a section button is clicked', async () => {
+    await searchAndSelect(0);
+
+    sectionButtons()[2].click();
+    await fixture.whenStable();
+
+    expect(el().querySelector('app-join-club')).toBeTruthy();
+    expect(el().querySelector('app-view-clubs')).toBeNull();
+  });
+
+  it('clears the selected student on a new search', async () => {
+    await searchAndSelect(0);
+
+    await searchFor('Jones');
+    http.expectOne((req) => req.url === `${API}/students`).flush([]);
+    await fixture.whenStable();
+
+    expect(sectionButtons().every((b) => b.disabled)).toBe(true);
+    expect(el().querySelector('.placeholder')).toBeTruthy();
+  });
+
+  it('shows the error when the search fails', async () => {
+    await searchFor('Smith');
+    http.expectOne((req) => req.url === `${API}/students`).flush('DB down', { status: 500, statusText: 'Error' });
+    await fixture.whenStable();
+
+    expect(el().querySelector('app-status-message[data-kind="error"]')?.textContent).toContain('DB down');
+  });
+
+  it('shows an error when no students match the last name', async () => {
+    await searchFor('Nobody');
+    http.expectOne((req) => req.url === `${API}/students`).flush([]);
+    await fixture.whenStable();
+
+    expect(el().querySelector('app-status-message[data-kind="error"]')?.textContent).toContain(
+      'No students found with the last name "Nobody"',
+    );
+  });
+
+  it('clears the error after a successful search', async () => {
+    await searchFor('Nobody');
+    http.expectOne((req) => req.url === `${API}/students`).flush([]);
+    await fixture.whenStable();
+
+    await searchFor('Smith');
+    http.expectOne((req) => req.url === `${API}/students`).flush([{ id: 3, grade: 9 }]);
+    await fixture.whenStable();
+
+    expect(el().querySelector('app-status-message')).toBeNull();
+  });
+});

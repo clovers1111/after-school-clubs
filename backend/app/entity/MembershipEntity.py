@@ -12,7 +12,7 @@ from entity.StudentEntity import StudentEntity
 class MembershipEntity(BaseEntity):
     __tablename__ = TablesConstants.MEMBERSHIP
 
-    student_id: Mapped[int] = mapped_column("facultyId",
+    student_id: Mapped[int] = mapped_column("studentID",
                                             ForeignKey(f"{TablesConstants.STUDENT}.id"),
                                             primary_key=True)
     club_name: Mapped[str] = mapped_column("clubName",

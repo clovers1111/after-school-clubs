@@ -1,0 +1,10 @@
+export { EntityFacade } from './entity-facade';
+export type { ListApi } from './entity-facade';
+export * from './club';
+export * from './advisor';
+export * from './event';
+export * from './faculty';
+export * from './location';
+export * from './membership';
+export * from './person';
+export * from './student';

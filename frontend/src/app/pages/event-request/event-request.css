@@ -1,0 +1,87 @@
+.event-form {
+    display: grid;
+
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    backdrop-filter: blur(16px);
+    -websit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px var(--color-shadow-soft);
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 0.7rem 0.5rem;
+        color: var(--color-text);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 10px;
+        font: inherit;
+
+        input::placeholder,
+        textarea::placeholder {
+            color: var(--color-text-placeholder);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--color-border-focus);
+            background: var(--color-surface-hover);
+            box-shadow: 0 0 0 3px var(--color-focus-ring);
+        }
+    }
+    select option {
+        color: var(--color-text);
+        background-color: var(--color-bg-deep);
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+label {
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.request-header h1 {
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+    color: var(--color-text);
+}
+
+.request-header p {
+    color: var(--color-text-subtle);
+}
+
+.submit-button {
+    color: var(--color-text);
+
+    background:
+        linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    border: 1px solid var(--color-border-strong)
+}
+
+.submit-button:hover {
+    background: linear-gradient(135deg, var(--color-primary-hover), var(--color-accent-hover));
+}
+
+.clear-button {
+    color: var(--color-text-secondary);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border)
+}
+
+.clear-button:hover {
+    color: var(--color-text);
+    background: var(--color-surface-hover);
+}
