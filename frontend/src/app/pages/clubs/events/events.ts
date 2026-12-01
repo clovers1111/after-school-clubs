@@ -1,5 +1,4 @@
 import { Component, input } from '@angular/core';
-import type { Club } from '../../../shared/api';
 
 @Component({
   imports: [],
@@ -8,5 +7,5 @@ import type { Club } from '../../../shared/api';
   templateUrl: './events.html',
 })
 export class Events {
-  readonly club = input.required<Club>();
+  readonly clubName = input.required<string>();
 }

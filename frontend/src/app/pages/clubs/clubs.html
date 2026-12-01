@@ -22,24 +22,15 @@
 
     @if (selectedClub(); as club) {
       <h1>{{ club.name }}</h1>
-      @if (club.advisors; as advisors) {
-        <h2>Advisors</h2>
-        <app-selectable-table
-          [columns]="advisorColumns"
-          [rows]="advisors"
-          emptyMessage="No advisor for the selected year."
-        />
-      }
-
       @switch (activeSection()) {
         @case ('events') {
-          <app-events [club]="club" />
+          <app-events [clubName]="club.name" />
         }
         @case ('members') {
-          <app-members [club]="club" />
+          <app-members [clubName]="club.name" [year]="searchedYear()" />
         }
         @case ('schedule-event') {
-          <app-schedule-event [club]="club" />
+          <app-schedule-event [clubName]="club.name" />
         }
       }
     } @else {

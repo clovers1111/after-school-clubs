@@ -61,6 +61,11 @@ describe('Clubs', () => {
     await searchAndSelect(0);
 
     sectionButtons()[1].click();
+    fixture.detectChanges();
+
+    // Members loads its own data for the selected club.
+    http.expectOne((req) => req.url === `${API}/advisors/find` && req.params.get('club_name') === 'Chess' && req.params.get('year') === CURRENT_YEAR).flush([]);
+    http.expectOne((req) => req.url === `${API}/memberships/find` && req.params.get('club_name') === 'Chess' && req.params.get('year') === CURRENT_YEAR).flush([]);
     await fixture.whenStable();
 
     expect(el().querySelector('app-members')).toBeTruthy();

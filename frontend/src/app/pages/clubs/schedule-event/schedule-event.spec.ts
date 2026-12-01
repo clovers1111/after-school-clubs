@@ -12,7 +12,7 @@ describe('ScheduleEvent', () => {
 
     fixture = TestBed.createComponent(ScheduleEvent);
     component = fixture.componentInstance;
-    fixture.componentRef.setInput('club', { name: 'Chess' });
+    fixture.componentRef.setInput('clubName', 'Chess');
     await fixture.whenStable();
   });
 

@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import type { Club } from '../../api/club';
+import type { FindClubResponse } from '../../api/club';
 import { ClubFacade } from './club.facade';
 
 describe('ClubFacade', () => {
@@ -19,7 +19,7 @@ describe('ClubFacade', () => {
   afterEach(() => http.verify());
 
   it('loads clubs from GET /v1/clubs', () => {
-    const clubs: Club[] = [{ name: 'Chess' }, { name: 'Robotics' }];
+    const clubs: FindClubResponse[] = [{ name: 'Chess' }, { name: 'Robotics' }];
 
     facade.loadAll();
     expect(facade.loading()).toBe(true);

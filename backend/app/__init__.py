@@ -2,7 +2,7 @@ from flask import Flask, request
 from sqlalchemy import URL
 from flask_sqlalchemy import SQLAlchemy
 from configuration.DatabaseConfig import DatabaseConfig
-from controller import AdvisorController, ClubController, FacultyController, StudentController
+from controller import AdvisorController, ClubController, FacultyController, MembershipController, StudentController
 from entity.BaseEntity import BaseEntity
 
 from repository.AdvisorRepository import AdvisorRepository
@@ -64,6 +64,7 @@ def init_app(config: DatabaseConfig):
     app.register_blueprint(StudentController.create_student_controller_bp(student_repository))
     app.register_blueprint(FacultyController.create_faculty_controller_bp(faculty_repository))
     app.register_blueprint(AdvisorController.create_advisor_controller_bp(advisor_repository))
+    app.register_blueprint(MembershipController.create_membership_controller_bp(membership_repository))
 
 
     app.run(debug=True)

@@ -8,6 +8,21 @@ from repository.AdvisorRepository import AdvisorOverlapError, AdvisorRepository
 def create_advisor_controller_bp(advisor_repository: AdvisorRepository):
     bp = Blueprint("advisor", __name__, url_prefix="/v1/advisors")
 
+    @bp.get("/find")
+    def find_advisors():
+        club_name = request.args.get("club_name", "").strip()
+        if not 1 <= len(club_name) <= 60:
+            return jsonify(message="Club name must be between 1 and 60 characters."), 400
+
+        try:
+            year = int(request.args.get("year", ""))
+            if not 1000 <= year <= 9999:
+                raise ValueError
+        except ValueError:
+            return jsonify(message="Year must be a four-digit calendar year."), 400
+
+        return jsonify(advisor_repository.find_advisors_by_club(club_name, year))
+
     @bp.post("/create")
     def create_advisor():
         body = request.get_json(silent=True)

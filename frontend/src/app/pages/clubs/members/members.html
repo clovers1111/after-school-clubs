@@ -1,1 +1,25 @@
-<p>members works!</p>
+<section class="members-section">
+  <h2>Advisors</h2>
+  @if (advisors.error(); as error) {
+    <app-status-message [message]="'Could not load advisors: ' + loadError(error)" />
+  } @else {
+    <app-selectable-table
+      [columns]="advisorColumns"
+      [rows]="advisors.value()"
+      [emptyMessage]="advisors.isLoading() ? 'Loading advisors…' : 'No advisors for this club in ' + year() + '.'"
+    />
+  }
+</section>
+
+<section class="members-section">
+  <h2>Students</h2>
+  @if (students.error(); as error) {
+    <app-status-message [message]="'Could not load students: ' + loadError(error)" />
+  } @else {
+    <app-selectable-table
+      [columns]="studentColumns"
+      [rows]="students.value()"
+      [emptyMessage]="students.isLoading() ? 'Loading students…' : 'No students in this club in ' + year() + '.'"
+    />
+  }
+</section>

@@ -1,2 +1,2 @@
 export { PersonApi } from './person.api';
-export type { Person } from './person.model';
+export type { FindPersonResponse } from './person.model';

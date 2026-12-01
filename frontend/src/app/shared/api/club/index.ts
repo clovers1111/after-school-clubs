@@ -1,2 +1,2 @@
 export { ClubApi } from './club.api';
-export type { Club } from './club.model';
+export type { FindClubByYearResponse, FindClubResponse } from './club.model';

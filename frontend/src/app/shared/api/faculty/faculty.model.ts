@@ -1,4 +1,4 @@
-export interface Faculty {
+export interface FindFacultyResponse {
   id: number;
   department: string;
 }

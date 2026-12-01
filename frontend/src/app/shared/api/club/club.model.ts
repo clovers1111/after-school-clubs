@@ -1,10 +1,10 @@
-export interface Club {
+import type { FindClubAdvisorResponse } from '../advisor/advisor.model';
+
+export interface FindClubResponse {
   name: string;
-  advisors?: {
-    faculty_id: number;
-    first_name: string;
-    last_name: string;
-    start_date: string;
-    end_date: string;
-  }[];
+}
+
+/** A club returned by the year search, with its advisors for that year. */
+export interface FindClubByYearResponse extends FindClubResponse {
+  advisors: FindClubAdvisorResponse[];
 }

@@ -8,6 +8,7 @@ from domain.TablesConstants import TablesConstants
 from entity.AdvisorEntity import AdvisorEntity
 from entity.ClubEntity import ClubEntity
 from entity.FacultyEntity import FacultyEntity
+from entity.PersonEntity import PersonEntity
 
 
 class AdvisorOverlapError(ValueError):
@@ -25,6 +26,36 @@ class AdvisorRepository:
 
     def find_all_advisors(self):
         return list(self.session.scalars(select(AdvisorEntity)))
+
+    def find_advisors_by_club(self, club_name: str, year: int):
+        year_start = date(year, 1, 1)
+        year_end = date(year, 12, 31)
+        query = (
+            select(
+                AdvisorEntity.faculty_id,
+                PersonEntity.first_name,
+                PersonEntity.last_name,
+                AdvisorEntity.start_date,
+                AdvisorEntity.end_date,
+            )
+            .join(PersonEntity, PersonEntity.id == AdvisorEntity.faculty_id)
+            .where(
+                AdvisorEntity.club_name == club_name,
+                AdvisorEntity.start_date <= year_end,
+                AdvisorEntity.end_date >= year_start,
+            )
+            .order_by(AdvisorEntity.start_date.desc(), PersonEntity.last_name, PersonEntity.first_name)
+        )
+        return [
+            {
+                "faculty_id": faculty_id,
+                "first_name": first_name,
+                "last_name": last_name,
+                "start_date": start_date.isoformat(),
+                "end_date": end_date.isoformat(),
+            }
+            for faculty_id, first_name, last_name, start_date, end_date in self.session.execute(query)
+        ]
 
     def create_advisor(self, faculty_id: int, club_name: str, start_date: date, end_date: date):
         with self.session.begin():
