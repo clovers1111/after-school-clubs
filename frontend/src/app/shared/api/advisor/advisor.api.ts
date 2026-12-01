@@ -12,6 +12,6 @@ export class AdvisorApi extends ApiClient {
   }
 
   create(advisor: Advisor): Observable<Advisor> {
-    return this.post<Advisor>('', advisor);
+    return this.post<Advisor>('create', advisor);
   }
 }

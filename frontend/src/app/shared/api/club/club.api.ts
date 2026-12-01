@@ -16,6 +16,6 @@ export class ClubApi extends ApiClient {
   }
 
   create(club: Club): Observable<Club> {
-    return this.post<Club>('', club);
+    return this.post<Club>('create', club);
   }
 }
