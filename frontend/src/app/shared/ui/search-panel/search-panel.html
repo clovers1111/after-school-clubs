@@ -6,10 +6,9 @@
   <app-form-field [field]="resultField()" [control]="resultControl" />
 
   <div class="actions">
-    <button appButton type="submit" class="search-button">Search</button>
+    <button appButton type="submit" variant="secondary" class="search-button">Search</button>
     <button
       appButton
-      variant="secondary"
       type="button"
       class="select-button"
       [disabled]="!selectedResult()"

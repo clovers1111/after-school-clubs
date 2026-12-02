@@ -19,6 +19,9 @@
       }
     </select>
   }
+  @case ('datetime') {
+    <app-date-time-input [inputId]="f.key" [formControl]="control()" />
+  }
   @default {
     <input [id]="f.key" [type]="f.type ?? 'text'" [formControl]="control()" [placeholder]="f.placeholder ?? ''">
   }

@@ -18,3 +18,23 @@ export interface FindClubMemberResponse {
   /** ISO 8601 date (YYYY-MM-DD). */
   end_date: string;
 }
+
+export interface CreateMembershipsRequest {
+  student_id: number;
+  club_names: string[];
+}
+
+/** Clubs that were saved; on failure the error body has the same shape plus a `message`. */
+export interface CreateMembershipsResponse {
+  club_names: string[];
+}
+
+export interface LeaveMembershipsRequest {
+  student_id: number;
+  club_names: string[];
+}
+
+/** Clubs that were left; on failure the error body has the same shape plus a `message`. */
+export interface LeaveMembershipsResponse {
+  club_names: string[];
+}

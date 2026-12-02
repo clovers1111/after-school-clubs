@@ -44,6 +44,15 @@ describe('Student', () => {
     results.dispatchEvent(new Event('change'));
     await fixture.whenStable();
     el().querySelector<HTMLButtonElement>('.select-button')!.click();
+    fixture.detectChanges();
+
+    // Active Memberships is the default section and loads the selected student's active memberships.
+    const studentId = studentIndex === 0 ? 3 : 8;
+    http
+      .expectOne(
+        (req) => req.url === `${API}/memberships/find-active` && req.params.get('student_id') === String(studentId),
+      )
+      .flush([]);
     await fixture.whenStable();
   };
 
@@ -61,7 +70,7 @@ describe('Student', () => {
   afterEach(() => http.verify());
 
   it('disables the section buttons until a student is selected', () => {
-    expect(sectionButtons().map((b) => b.textContent?.trim())).toEqual(['View Clubs', 'Upcoming Events', 'Join Club']);
+    expect(sectionButtons().map((b) => b.textContent?.trim())).toEqual(['Active Memberships', 'Upcoming Events', 'Join Club']);
     expect(sectionButtons().every((b) => b.disabled)).toBe(true);
     expect(el().querySelector('.placeholder')).toBeTruthy();
   });
@@ -92,12 +101,12 @@ describe('Student', () => {
     }
   });
 
-  it('enables the sections and shows View Clubs for the selected student', async () => {
+  it('enables the sections and shows Active Memberships for the selected student', async () => {
     await searchAndSelect(1);
 
     expect(sectionButtons().every((b) => !b.disabled)).toBe(true);
     expect(el().querySelector('.student-content h1')?.textContent).toBe('Student #8');
-    expect(el().querySelector('app-view-clubs')).toBeTruthy();
+    expect(el().querySelector('app-active-memberships')).toBeTruthy();
     expect(sectionButtons()[0].classList).toContain('active');
   });
 
@@ -105,10 +114,16 @@ describe('Student', () => {
     await searchAndSelect(0);
 
     sectionButtons()[2].click();
+    fixture.detectChanges();
+
+    // Join Club loads the clubs the selected student can join.
+    http
+      .expectOne((req) => req.url === `${API}/memberships/joinable` && req.params.get('student_id') === '3')
+      .flush([]);
     await fixture.whenStable();
 
     expect(el().querySelector('app-join-club')).toBeTruthy();
-    expect(el().querySelector('app-view-clubs')).toBeNull();
+    expect(el().querySelector('app-active-memberships')).toBeNull();
   });
 
   it('clears the selected student on a new search', async () => {

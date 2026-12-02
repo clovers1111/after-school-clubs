@@ -1,0 +1,19 @@
+@for (part of parts; track part.key) {
+  <input
+    type="number"
+    inputmode="numeric"
+    [class]="part.key + '-input'"
+    [id]="fieldId(part.key)"
+    [placeholder]="part.label"
+    [attr.aria-label]="part.label"
+    [min]="part.min"
+    [max]="part.max"
+    [value]="values()[part.key]"
+    [disabled]="disabled()"
+    (input)="onInput(part.key, $any($event.target).value)"
+    (blur)="onBlur()"
+  />
+  @if (part.key === 'year') {
+    <span class="separator" aria-hidden="true"></span>
+  }
+}

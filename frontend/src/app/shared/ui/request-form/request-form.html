@@ -1,6 +1,6 @@
 <form class="request-form" [formGroup]="form" (ngSubmit)="onSubmit()">
   @for (field of fields(); track field.key) {
-    <app-form-field [field]="field" [control]="control(field.key)" />
+    <app-form-field [class.half]="field.half" [field]="field" [control]="control(field.key)" />
   }
 
   <div class="form-actions">

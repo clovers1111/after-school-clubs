@@ -1,1 +1,17 @@
-<p>schedule-event works!</p>
+<section class="schedule-event-section">
+  <h2>Schedule Event</h2>
+
+  @if (locations.error(); as error) {
+    <app-status-message [message]="'Could not load locations: ' + loadError(error)" />
+  }
+  @if (status(); as status) {
+    <app-status-message [kind]="status.kind" [message]="status.message" />
+  }
+
+  <app-request-form
+    [fields]="fields()"
+    submitLabel="Schedule Event"
+    (valueChanged)="onValueChanged($event)"
+    (submitted)="onSubmit($event)"
+  />
+</section>

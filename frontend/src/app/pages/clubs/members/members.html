@@ -1,12 +1,22 @@
 <section class="members-section">
   <h2>Advisors</h2>
+  @if (advisorStatus(); as status) {
+    <app-status-message [kind]="status.kind" [message]="status.message" />
+  }
+
   @if (advisors.error(); as error) {
     <app-status-message [message]="'Could not load advisors: ' + loadError(error)" />
+  } @else if (needsAdvisor()) {
+    <p class="no-advisor">This club has no advisor for {{ year() }}.</p>
+    @if (faculty.error(); as error) {
+      <app-status-message [message]="'Could not load faculty: ' + loadError(error)" />
+    }
+    <app-request-form [fields]="advisorFields()" submitLabel="Add Advisor" (submitted)="onAddAdvisor($event)" />
   } @else {
     <app-selectable-table
       [columns]="advisorColumns"
       [rows]="advisors.value()"
-      [emptyMessage]="advisors.isLoading() ? 'Loading advisors…' : 'No advisors for this club in ' + year() + '.'"
+      emptyMessage="Loading advisors…"
     />
   }
 </section>

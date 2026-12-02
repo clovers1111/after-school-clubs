@@ -1,1 +1,12 @@
-<p>upcoming-events works!</p>
+<section class="upcoming-events-section">
+  <h2>Upcoming Events</h2>
+  @if (events.error(); as error) {
+    <app-status-message [message]="'Could not load upcoming events: ' + loadError(error)" />
+  } @else {
+    <app-selectable-table
+      [columns]="eventColumns"
+      [rows]="events.value()"
+      [emptyMessage]="events.isLoading() ? 'Loading upcoming events…' : 'No upcoming events for this student\'s clubs.'"
+    />
+  }
+</section>

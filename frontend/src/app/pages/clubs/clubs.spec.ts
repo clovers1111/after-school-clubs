@@ -76,7 +76,7 @@ describe('Clubs', () => {
     fixture.detectChanges();
 
     // Members loads its own data for the selected club.
-    http.expectOne((req) => req.url === `${API}/advisors/find` && req.params.get('club_name') === 'Chess' && req.params.get('year') === CURRENT_YEAR).flush([]);
+    http.expectOne((req) => req.url === `${API}/advisors/find` && req.params.get('club_name') === 'Chess' && req.params.get('year') === CURRENT_YEAR).flush([{ faculty_id: 7, first_name: 'Ada', last_name: 'Lovelace', start_date: `${CURRENT_YEAR}-01-01`, end_date: `${CURRENT_YEAR}-12-31` }]);
     http.expectOne((req) => req.url === `${API}/memberships/find` && req.params.get('club_name') === 'Chess' && req.params.get('year') === CURRENT_YEAR).flush([]);
     await fixture.whenStable();
 

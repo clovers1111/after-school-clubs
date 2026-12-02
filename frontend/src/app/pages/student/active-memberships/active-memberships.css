@@ -1,0 +1,9 @@
+.active-memberships-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.active-memberships-section h2 {
+    margin: 0;
+}
