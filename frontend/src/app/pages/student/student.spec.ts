@@ -12,18 +12,27 @@ describe('Student', () => {
 
   const el = (): HTMLElement => fixture.nativeElement;
   const sectionButtons = (): HTMLButtonElement[] => Array.from(el().querySelectorAll('button.nav-item'));
-  const searchFor = async (lastName: string) => {
+  const typeLastName = (lastName: string) => {
     const input = el().querySelector<HTMLInputElement>('input#lastName')!;
     input.value = lastName;
     input.dispatchEvent(new Event('input'));
-    el().querySelector<HTMLButtonElement>('.search-button')!.click();
+  };
+
+  const searchFor = async (lastName: string) => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    try {
+      typeLastName(lastName);
+      vi.advanceTimersByTime(300);
+    } finally {
+      vi.useRealTimers();
+    }
     await fixture.whenStable();
   };
 
   const searchAndSelect = async (studentIndex: number) => {
     await searchFor('  Smith ');
     http
-      .expectOne((req) => req.url === `${API}/students` && req.params.get('last_name') === 'Smith')
+      .expectOne((req) => req.url === `${API}/students/find` && req.params.get('last_name') === 'Smith')
       .flush([
         { id: 3, grade: 9 },
         { id: 8, grade: 11 },
@@ -60,7 +69,27 @@ describe('Student', () => {
   it('does not search without a last name', async () => {
     await searchFor('');
 
-    http.expectNone((req) => req.url === `${API}/students`);
+    http.expectNone((req) => req.url === `${API}/students/find`);
+  });
+
+  it('searches immediately on Search and cancels the pending search as you type', () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    try {
+      const button = el().querySelector<HTMLButtonElement>('.search-button')!;
+      expect(button.disabled).toBe(false);
+      typeLastName('Smith');
+      http.expectNone((req) => req.url === `${API}/students/find`);
+
+      button.click();
+      http
+        .expectOne((req) => req.url === `${API}/students/find` && req.params.get('last_name') === 'Smith')
+        .flush([{ id: 3, grade: 9 }]);
+
+      vi.advanceTimersByTime(300);
+      http.expectNone((req) => req.url === `${API}/students/find`);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('enables the sections and shows View Clubs for the selected student', async () => {
@@ -86,7 +115,7 @@ describe('Student', () => {
     await searchAndSelect(0);
 
     await searchFor('Jones');
-    http.expectOne((req) => req.url === `${API}/students`).flush([]);
+    http.expectOne((req) => req.url === `${API}/students/find`).flush([]);
     await fixture.whenStable();
 
     expect(sectionButtons().every((b) => b.disabled)).toBe(true);
@@ -95,7 +124,7 @@ describe('Student', () => {
 
   it('shows the error when the search fails', async () => {
     await searchFor('Smith');
-    http.expectOne((req) => req.url === `${API}/students`).flush('DB down', { status: 500, statusText: 'Error' });
+    http.expectOne((req) => req.url === `${API}/students/find`).flush('DB down', { status: 500, statusText: 'Error' });
     await fixture.whenStable();
 
     expect(el().querySelector('app-status-message[data-kind="error"]')?.textContent).toContain('DB down');
@@ -103,7 +132,7 @@ describe('Student', () => {
 
   it('shows an error when no students match the last name', async () => {
     await searchFor('Nobody');
-    http.expectOne((req) => req.url === `${API}/students`).flush([]);
+    http.expectOne((req) => req.url === `${API}/students/find`).flush([]);
     await fixture.whenStable();
 
     expect(el().querySelector('app-status-message[data-kind="error"]')?.textContent).toContain(
@@ -113,11 +142,11 @@ describe('Student', () => {
 
   it('clears the error after a successful search', async () => {
     await searchFor('Nobody');
-    http.expectOne((req) => req.url === `${API}/students`).flush([]);
+    http.expectOne((req) => req.url === `${API}/students/find`).flush([]);
     await fixture.whenStable();
 
     await searchFor('Smith');
-    http.expectOne((req) => req.url === `${API}/students`).flush([{ id: 3, grade: 9 }]);
+    http.expectOne((req) => req.url === `${API}/students/find`).flush([{ id: 3, grade: 9 }]);
     await fixture.whenStable();
 
     expect(el().querySelector('app-status-message')).toBeNull();

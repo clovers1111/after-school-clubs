@@ -8,10 +8,12 @@
     <!-- DEFECT: results show only the student ID. The backend should join Student with Person and return names. -->
     <app-search-panel
       [searchFields]="searchFields"
+      [searchOnType]="true"
       resultsLabel="Student"
       labelKey="id"
       [results]="students()"
-      (searched)="onSearched($event)"
+      (criteriaChanged)="onSearched($event, false)"
+      (searched)="onSearched($event, true)"
       (resultSelected)="onStudentSelected($event)"
     />
   </app-navbar>
