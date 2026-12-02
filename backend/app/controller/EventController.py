@@ -82,7 +82,10 @@ def create_event_controller_bp(event_repository: EventRepository):
                                                   EventType[event_type_name], description)
         except LookupError as error:
             return jsonify(message=str(error)), 404
-        except IntegrityError:
+        except IntegrityError as error:
+            args = getattr(error.orig, "args", ())
+            if len(args) > 0 and args[0] == 3819:
+                return jsonify(message="The event must end after it starts."), 400
             return jsonify(message="This club already has an event starting at that time."), 409
         except OperationalError as error:
             # The overlap triggers SIGNAL a message; pass it on when there is one.
