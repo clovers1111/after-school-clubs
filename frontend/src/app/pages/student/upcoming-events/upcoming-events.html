@@ -5,7 +5,7 @@
   } @else {
     <app-selectable-table
       [columns]="eventColumns"
-      [rows]="events.value()"
+      [rows]="rows()"
       [emptyMessage]="events.isLoading() ? 'Loading upcoming events…' : 'No upcoming events for this student\'s clubs.'"
     />
   }

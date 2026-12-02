@@ -34,14 +34,15 @@ describe('AddClub', () => {
     await fixture.whenStable();
 
     http.expectOne(`${API}/faculty`).flush([{ id: 7, department: 'Math' }]);
+    http.expectOne(`${API}/people/find`).flush([{ id: 7, first_name: 'Ada', last_name: 'Lovelace' }]);
     await fixture.whenStable();
   });
 
   afterEach(() => http.verify());
 
-  it('lists faculty IDs in the advisor dropdown', () => {
+  it('lists faculty by name in the advisor dropdown', () => {
     const options = Array.from(el().querySelectorAll('select#facultyId option')).map((o) => o.textContent?.trim());
-    expect(options).toEqual(['No advisor (optional)', '7']);
+    expect(options).toEqual(['No advisor (optional)', 'Ada Lovelace']);
   });
 
   it('creates the club, assigns the advisor for the current year, and clears the form', async () => {

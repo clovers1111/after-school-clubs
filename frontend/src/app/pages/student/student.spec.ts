@@ -55,6 +55,12 @@ describe('Student', () => {
 
     fixture = TestBed.createComponent(Student);
     http = TestBed.inject(HttpTestingController);
+    // Names for the search results come from the people records.
+    fixture.detectChanges();
+    http.expectOne(`${API}/people/find`).flush([
+      { id: 3, first_name: 'Sam', last_name: 'Smith' },
+      { id: 8, first_name: 'Ana', last_name: 'Smith' },
+    ]);
     await fixture.whenStable();
   });
 
@@ -76,7 +82,7 @@ describe('Student', () => {
     await searchAndSelect(1);
 
     expect(sectionButtons().every((b) => !b.disabled)).toBe(true);
-    expect(el().querySelector('.student-content h1')?.textContent).toBe('Student #8');
+    expect(el().querySelector('.student-content h1')?.textContent).toBe('Ana Smith');
     expect(el().querySelector('app-active-memberships')).toBeTruthy();
     expect(sectionButtons()[0].classList).toContain('active');
   });

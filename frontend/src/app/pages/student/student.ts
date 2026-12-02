@@ -1,4 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { PersonApi } from '../../shared/api';
 import type { FindStudentResponse } from '../../shared/api';
 import { Navbar, SearchPanel, StatusMessage } from '../../shared/ui';
 import type { NavItem, RequestField } from '../../shared/ui';
@@ -15,6 +17,9 @@ const SECTIONS = [
 
 type StudentSection = (typeof SECTIONS)[number]['id'];
 
+/** A search result with the student's name for display. */
+type StudentResult = FindStudentResponse & { name: string };
+
 @Component({
   imports: [Navbar, SearchPanel, StatusMessage, ActiveMemberships, UpcomingEvents, JoinClub],
   providers: [StudentPageFacade],
@@ -24,13 +29,23 @@ type StudentSection = (typeof SECTIONS)[number]['id'];
 })
 export class Student {
   protected readonly facade = inject(StudentPageFacade);
+  private readonly personApi = inject(PersonApi);
 
   protected readonly searchFields: RequestField[] = [
     { key: 'lastName', label: 'Search by last name', placeholder: 'Enter last name', required: true },
   ];
 
-  protected readonly students = signal<FindStudentResponse[]>([]);
-  protected readonly selectedStudent = signal<FindStudentResponse | null>(null);
+  // Student records only carry IDs; names come from the people records, looked up by ID.
+  private readonly people = rxResource({ stream: () => this.personApi.findAll(), defaultValue: [] });
+  private readonly names = computed(
+    () => new Map((this.people.error() ? [] : this.people.value()).map((p) => [p.id, `${p.first_name} ${p.last_name}`])),
+  );
+
+  private readonly students = signal<FindStudentResponse[]>([]);
+  protected readonly results = computed<StudentResult[]>(() =>
+    this.students().map((student) => ({ ...student, name: this.names().get(student.id) ?? `Student #${student.id}` })),
+  );
+  protected readonly selectedStudent = signal<StudentResult | null>(null);
   protected readonly activeSection = signal<StudentSection>('active-memberships');
 
   protected readonly navItems = computed<NavItem[]>(() => {
@@ -43,7 +58,7 @@ export class Student {
     this.facade.searchByLastName(criteria['lastName'].trim()).subscribe((students) => this.students.set(students));
   }
 
-  protected onStudentSelected(student: FindStudentResponse): void {
+  protected onStudentSelected(student: StudentResult): void {
     this.selectedStudent.set(student);
     this.activeSection.set('active-memberships');
   }

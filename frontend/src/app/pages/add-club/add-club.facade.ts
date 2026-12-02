@@ -1,6 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { catchError, EMPTY, finalize, map, Observable, of, switchMap, tap } from 'rxjs';
-import { AdvisorApi, ClubApi, errorMessage, FacultyApi } from '../../shared/api';
+import { catchError, EMPTY, finalize, forkJoin, map, Observable, of, switchMap, tap } from 'rxjs';
+import { AdvisorApi, ClubApi, errorMessage, FacultyApi, PersonApi } from '../../shared/api';
 import type { RequestFieldOption } from '../../shared/ui';
 
 export interface NewClubRequest {
@@ -19,6 +19,7 @@ export class AddClubFacade {
   private readonly clubApi = inject(ClubApi);
   private readonly advisorApi = inject(AdvisorApi);
   private readonly facultyApi = inject(FacultyApi);
+  private readonly personApi = inject(PersonApi);
 
   private readonly _advisorOptions = signal<readonly RequestFieldOption[]>([]);
   private readonly _submitting = signal(false);
@@ -31,10 +32,14 @@ export class AddClubFacade {
   readonly currentYear = new Date().getFullYear();
 
   loadAdvisorOptions(): void {
-    // DEFECT: options show only the faculty ID. The backend should join Faculty with Person and return names.
-    this.facultyApi.findAll().subscribe({
-      next: (faculty) =>
-        this._advisorOptions.set(faculty.map((member) => ({ value: String(member.id), label: String(member.id) }))),
+    // Faculty records only carry IDs; label each option with that person's name.
+    forkJoin({ faculty: this.facultyApi.findAll(), people: this.personApi.findAll() }).subscribe({
+      next: ({ faculty, people }) => {
+        const names = new Map(people.map((p) => [p.id, `${p.first_name} ${p.last_name}`]));
+        this._advisorOptions.set(
+          faculty.map((member) => ({ value: String(member.id), label: names.get(member.id) ?? `Faculty #${member.id}` })),
+        );
+      },
       error: (error: unknown) =>
         this._status.set({ kind: 'error', message: `Could not load advisors: ${errorMessage(error)}` }),
     });

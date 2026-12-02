@@ -16,4 +16,4 @@ class PersonRepository:
         self.session = session
 
     def find_all_persons(self):
-        return list(self.session.scalars(select(PersonEntity)))
+        return list(self.session.scalars(select(PersonEntity).order_by(PersonEntity.id)))

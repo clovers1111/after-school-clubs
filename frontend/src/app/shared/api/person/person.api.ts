@@ -8,6 +8,6 @@ export class PersonApi extends ApiClient {
   protected readonly resourcePath = 'people';
 
   findAll(): Observable<FindPersonResponse[]> {
-    return this.get<FindPersonResponse[]>(`v1/${this.resourcePath}`);
+    return this.get<FindPersonResponse[]>(`v1/${this.resourcePath}/find`);
   }
 }

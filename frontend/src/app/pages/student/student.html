@@ -5,12 +5,11 @@
     [activeId]="activeSection()"
     (itemSelected)="onSectionSelected($event)"
   >
-    <!-- DEFECT: results show only the student ID. The backend should join Student with Person and return names. -->
     <app-search-panel
       [searchFields]="searchFields"
       resultsLabel="Student"
-      labelKey="id"
-      [results]="students()"
+      labelKey="name"
+      [results]="results()"
       (searched)="onSearched($event)"
       (resultSelected)="onStudentSelected($event)"
     />
@@ -22,7 +21,7 @@
     }
 
     @if (selectedStudent(); as student) {
-      <h1>Student #{{ student.id }}</h1>
+      <h1>{{ student.name }}</h1>
 
       @switch (activeSection()) {
         @case ('active-memberships') {
