@@ -11,6 +11,11 @@ export class EventApi extends ApiClient {
     return this.get<FindEventResponse[]>(`v1/${this.resourcePath}/find`);
   }
 
+  /** Events that haven't started yet, for clubs the student is actively in. */
+  findUpcomingByStudent(studentId: number): Observable<FindEventResponse[]> {
+    return this.get<FindEventResponse[]>(`v1/${this.resourcePath}/find-upcoming`, { student_id: studentId });
+  }
+
   findByClub(clubName: string, year: number): Observable<FindEventResponse[]> {
     return this.get<FindEventResponse[]>(`v1/${this.resourcePath}/find`, { club_name: clubName, year });
   }

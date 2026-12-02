@@ -1,12 +1,13 @@
-from datetime import datetime
+from datetime import date, datetime
 
 from flask_sqlalchemy.session import Session
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import scoped_session
 
 from domain.TablesConstants import TablesConstants
 from domain.EventType import EventType
 from entity.EventEntity import EventEntity
+from entity.MembershipEntity import MembershipEntity
 
 
 class EventRepository:
@@ -31,6 +32,20 @@ class EventRepository:
                 EventEntity.start_time < datetime(year + 1, 1, 1),
             )
             .order_by(EventEntity.start_time)
+        )
+        return list(self.session.scalars(query))
+
+    def find_upcoming_events_by_student(self, student_id: int):
+        # Clubs the student is actively in today: a membership with no end date, or one that hasn't passed yet.
+        active_club_names = select(MembershipEntity.club_name).where(
+            MembershipEntity.student_id == student_id,
+            or_(MembershipEntity.end_date.is_(None), MembershipEntity.end_date > date.today()),
+        )
+        # Events for those clubs that haven't started yet.
+        query = (
+            select(EventEntity)
+            .where(EventEntity.club_name.in_(active_club_names), EventEntity.start_time >= datetime.now())
+            .order_by(EventEntity.start_time, EventEntity.club_name)
         )
         return list(self.session.scalars(query))
 

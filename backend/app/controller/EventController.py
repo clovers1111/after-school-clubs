@@ -27,4 +27,16 @@ def create_event_controller_bp(event_repository: EventRepository):
 
         return jsonify([event.to_dict() for event in events])
 
+    @bp.get("/find-upcoming")
+    def find_upcoming_events():
+        try:
+            student_id = int(request.args.get("student_id", ""))
+            if not 1 <= student_id <= 2147483647:
+                raise ValueError
+        except ValueError:
+            return jsonify(message="Student ID must be a positive integer."), 400
+
+        events = event_repository.find_upcoming_events_by_student(student_id)
+        return jsonify([event.to_dict() for event in events])
+
     return bp
