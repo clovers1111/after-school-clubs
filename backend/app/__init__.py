@@ -64,7 +64,7 @@ def init_app(config: DatabaseConfig):
     app.register_blueprint(StudentController.create_student_controller_bp(student_repository))
     app.register_blueprint(FacultyController.create_faculty_controller_bp(faculty_repository))
     app.register_blueprint(AdvisorController.create_advisor_controller_bp(advisor_repository))
-    app.register_blueprint(MembershipController.create_membership_controller_bp(membership_repository))
+    app.register_blueprint(MembershipController.create_membership_controller_bp(membership_repository, club_repository))
     app.register_blueprint(EventController.create_event_controller_bp(event_repository))
 
 

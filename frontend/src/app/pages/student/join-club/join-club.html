@@ -1,1 +1,18 @@
-<p>join-club works!</p>
+<section class="join-club-section">
+  <h2>Available Clubs</h2>
+
+  @if (status(); as status) {
+    <app-status-message [kind]="status.kind" [message]="status.message" />
+  }
+
+  @if (clubs.error(); as error) {
+    <app-status-message [message]="'Could not load clubs: ' + loadError(error)" />
+  } @else {
+    <app-feature-join-club
+      [clubs]="clubs.value()"
+      [busy]="joining() || clubs.isLoading()"
+      [emptyMessage]="clubs.isLoading() ? 'Loading clubs…' : 'There are no clubs available to join.'"
+      (join)="onJoin($event)"
+    />
+  }
+</section>

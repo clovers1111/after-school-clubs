@@ -5,10 +5,10 @@ import type { NavItem, RequestField } from '../../shared/ui';
 import { JoinClub } from './join-club/join-club';
 import { StudentPageFacade } from './student-page.facade';
 import { UpcomingEvents } from './upcoming-events/upcoming-events';
-import { ViewClubs } from './view-clubs/view-clubs';
+import { ActiveMemberships } from './active-memberships/active-memberships';
 
 const SECTIONS = [
-  { id: 'view-clubs', label: 'View Clubs' },
+  { id: 'active-memberships', label: 'Active Memberships' },
   { id: 'upcoming-events', label: 'Upcoming Events' },
   { id: 'join-club', label: 'Join Club' },
 ] as const;
@@ -16,7 +16,7 @@ const SECTIONS = [
 type StudentSection = (typeof SECTIONS)[number]['id'];
 
 @Component({
-  imports: [Navbar, SearchPanel, StatusMessage, ViewClubs, UpcomingEvents, JoinClub],
+  imports: [Navbar, SearchPanel, StatusMessage, ActiveMemberships, UpcomingEvents, JoinClub],
   providers: [StudentPageFacade],
   selector: 'app-student',
   styleUrl: './student.css',
@@ -31,7 +31,7 @@ export class Student {
 
   protected readonly students = signal<FindStudentResponse[]>([]);
   protected readonly selectedStudent = signal<FindStudentResponse | null>(null);
-  protected readonly activeSection = signal<StudentSection>('view-clubs');
+  protected readonly activeSection = signal<StudentSection>('active-memberships');
 
   protected readonly navItems = computed<NavItem[]>(() => {
     const disabled = this.selectedStudent() === null;
@@ -45,7 +45,7 @@ export class Student {
 
   protected onStudentSelected(student: FindStudentResponse): void {
     this.selectedStudent.set(student);
-    this.activeSection.set('view-clubs');
+    this.activeSection.set('active-memberships');
   }
 
   protected onSectionSelected(id: string): void {
