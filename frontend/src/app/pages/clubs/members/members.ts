@@ -1,12 +1,13 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { AdvisorApi, errorMessage, MembershipApi } from '../../../shared/api';
+import { finalize } from 'rxjs';
+import { AdvisorApi, errorMessage, FacultyApi, MembershipApi } from '../../../shared/api';
 import type { FindClubAdvisorResponse, FindClubMemberResponse } from '../../../shared/api';
-import { SelectableTable, StatusMessage } from '../../../shared/ui';
-import type { TableColumn } from '../../../shared/ui';
+import { RequestForm, SelectableTable, StatusMessage } from '../../../shared/ui';
+import type { RequestField, StatusKind, TableColumn } from '../../../shared/ui';
 
 @Component({
-  imports: [SelectableTable, StatusMessage],
+  imports: [RequestForm, SelectableTable, StatusMessage],
   selector: 'app-members',
   styleUrl: './members.css',
   templateUrl: './members.html',
@@ -14,6 +15,7 @@ import type { TableColumn } from '../../../shared/ui';
 export class Members {
   private readonly advisorApi = inject(AdvisorApi);
   private readonly membershipApi = inject(MembershipApi);
+  private readonly facultyApi = inject(FacultyApi);
 
   readonly clubName = input.required<string>();
   readonly year = input.required<number>();
@@ -46,6 +48,65 @@ export class Members {
     stream: ({ params }) => this.membershipApi.findByClub(params.clubName, params.year),
     defaultValue: [],
   });
+
+  /** The club has no advisor for the year, so the table is replaced by the add-advisor form. */
+  protected readonly needsAdvisor = computed(
+    () => !this.advisors.isLoading() && !this.advisors.error() && this.advisors.value().length === 0,
+  );
+
+  // Faculty to choose from, fetched only while the add-advisor form is showing.
+  protected readonly faculty = rxResource({
+    params: () => (this.needsAdvisor() ? true : undefined),
+    stream: () => this.facultyApi.findAll(),
+    defaultValue: [],
+  });
+
+  protected readonly advisorFields = computed<RequestField[]>(() => {
+    const faculty = this.faculty.error() ? [] : this.faculty.value();
+    return [
+      {
+        key: 'facultyId',
+        label: 'Advisor',
+        type: 'select',
+        placeholder: this.faculty.isLoading() ? 'Loading advisors…' : 'Select an advisor',
+        // Same as Add Club: faculty only have IDs until the backend joins their names.
+        options: faculty.map((member) => ({ value: String(member.id), label: String(member.id) })),
+        required: true,
+      },
+    ];
+  });
+
+  protected readonly addingAdvisor = signal(false);
+  // A result message belongs to one club and year, so it's cleared when either changes.
+  protected readonly advisorStatus = linkedSignal<{ clubName: string; year: number }, { kind: StatusKind; message: string } | null>({
+    source: () => ({ clubName: this.clubName(), year: this.year() }),
+    computation: () => null,
+  });
+
+  protected onAddAdvisor(value: Record<string, string>): void {
+    if (this.addingAdvisor()) {
+      return;
+    }
+    const facultyId = Number(value['facultyId']);
+    const year = this.year();
+    this.addingAdvisor.set(true);
+    this.advisorStatus.set(null);
+
+    this.advisorApi
+      .create({ faculty_id: facultyId, club_name: this.clubName(), start_date: `${year}-01-01`, end_date: `${year}-12-31` })
+      .pipe(
+        // Whatever happened, refetch so the table (or the form) reflects the saved state.
+        finalize(() => {
+          this.addingAdvisor.set(false);
+          this.advisors.reload();
+        }),
+      )
+      .subscribe({
+        next: () => this.advisorStatus.set({ kind: 'success', message: `Added advisor ${facultyId} for ${year}.` }),
+        error: (error: unknown) =>
+          this.advisorStatus.set({ kind: 'error', message: `Could not add the advisor: ${errorMessage(error)}` }),
+      });
+  }
 
   /** Resource errors wrap non-Error values (like HttpErrorResponse) in `cause`. */
   protected loadError(error: Error): string {

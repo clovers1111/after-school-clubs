@@ -25,14 +25,14 @@
       <h1>Student #{{ student.id }}</h1>
 
       @switch (activeSection()) {
-        @case ('view-clubs') {
-          <app-view-clubs [student]="student" />
+        @case ('active-memberships') {
+          <app-active-memberships [studentId]="student.id" />
         }
         @case ('upcoming-events') {
-          <app-upcoming-events [student]="student" />
+          <app-upcoming-events [studentId]="student.id" />
         }
         @case ('join-club') {
-          <app-join-club [student]="student" />
+          <app-join-club [studentId]="student.id" />
         }
       }
     } @else {

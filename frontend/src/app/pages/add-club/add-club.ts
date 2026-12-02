@@ -20,9 +20,8 @@ export class AddClub {
       key: 'facultyId',
       label: 'Advisor',
       type: 'select',
-      placeholder: 'Select an advisor',
+      placeholder: 'No advisor (optional)',
       options: this.facade.advisorOptions(),
-      required: true,
     },
   ]);
 
@@ -32,7 +31,10 @@ export class AddClub {
 
   protected onSubmit(value: Record<string, string>): void {
     this.facade
-      .createClub({ clubName: value['clubName'].trim(), facultyId: Number(value['facultyId']) })
+      .createClub({
+        clubName: value['clubName'].trim(),
+        facultyId: value['facultyId'] ? Number(value['facultyId']) : null,
+      })
       .subscribe(() => this.requestForm().reset());
   }
 }

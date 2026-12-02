@@ -12,7 +12,7 @@ describe('AddClub', () => {
 
   const el = (): HTMLElement => fixture.nativeElement;
 
-  const fillAndSubmit = async (name: string, facultyId: string) => {
+  const fillAndSubmit = async (name: string, facultyId = '') => {
     const input = el().querySelector<HTMLInputElement>('input#clubName')!;
     input.value = name;
     input.dispatchEvent(new Event('input'));
@@ -41,7 +41,7 @@ describe('AddClub', () => {
 
   it('lists faculty IDs in the advisor dropdown', () => {
     const options = Array.from(el().querySelectorAll('select#facultyId option')).map((o) => o.textContent?.trim());
-    expect(options).toEqual(['Select an advisor', '7']);
+    expect(options).toEqual(['No advisor (optional)', '7']);
   });
 
   it('creates the club, assigns the advisor for the current year, and clears the form', async () => {
@@ -64,6 +64,16 @@ describe('AddClub', () => {
 
     expect(el().querySelector('app-status-message[data-kind="success"]')?.textContent).toContain('Chess');
     expect(el().querySelector<HTMLInputElement>('input#clubName')!.value).toBe('');
+  });
+
+  it('creates the club without an advisor when none is selected', async () => {
+    await fillAndSubmit('Chess');
+
+    http.expectOne(`${API}/clubs/create`).flush({ name: 'Chess' });
+    http.expectNone(`${API}/advisors/create`);
+    await fixture.whenStable();
+
+    expect(el().querySelector('app-status-message[data-kind="success"]')?.textContent).toContain('Chess');
   });
 
   it('shows the API error and keeps the inputs when creation fails', async () => {

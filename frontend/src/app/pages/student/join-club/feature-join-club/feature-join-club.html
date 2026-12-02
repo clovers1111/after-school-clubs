@@ -1,0 +1,13 @@
+<app-selectable-table
+  [columns]="clubColumns"
+  [rows]="clubs()"
+  [selectable]="true"
+  [emptyMessage]="emptyMessage()"
+  (selectionChange)="onSelectionChange($event)"
+/>
+
+<div class="actions">
+  <button appButton type="button" class="join-button" [disabled]="!canJoin()" (click)="onJoin()">
+    {{ actionLabel() }}
+  </button>
+</div>

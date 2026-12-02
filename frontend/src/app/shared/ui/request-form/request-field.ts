@@ -10,6 +10,8 @@ export type RequestFieldType =
   | 'date'
   | 'time'
   | 'datetime-local'
+  /** Shared date (dd/mm/yyyy) + 24-hour time (hh:mm) input; the value is `YYYY-MM-DDTHH:mm`, or '' while incomplete. */
+  | 'datetime'
   | 'textarea'
   | 'select';
 
@@ -25,4 +27,7 @@ export interface RequestField {
   initialValue?: string;
   required?: boolean;
   maxLength?: number;
+  disabled?: boolean;
+  /** Take half the form's width, so two consecutive half fields sit side by side. */
+  half?: boolean;
 }

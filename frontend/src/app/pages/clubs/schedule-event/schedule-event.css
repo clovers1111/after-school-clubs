@@ -1,0 +1,9 @@
+.schedule-event-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.schedule-event-section h2 {
+    margin: 0;
+}

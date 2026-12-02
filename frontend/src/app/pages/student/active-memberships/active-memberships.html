@@ -1,0 +1,19 @@
+<section class="active-memberships-section">
+  <h2>Active Memberships</h2>
+
+  @if (status(); as status) {
+    <app-status-message [kind]="status.kind" [message]="status.message" />
+  }
+
+  @if (memberships.error(); as error) {
+    <app-status-message [message]="'Could not load active memberships: ' + loadError(error)" />
+  } @else {
+    <app-feature-join-club
+      [clubs]="clubs()"
+      actionLabel="Leave"
+      [busy]="leaving() || memberships.isLoading()"
+      [emptyMessage]="memberships.isLoading() ? 'Loading active memberships…' : 'This student has no active memberships.'"
+      (join)="onLeave($event)"
+    />
+  }
+</section>
