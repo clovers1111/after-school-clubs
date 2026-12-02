@@ -1,5 +1,7 @@
 import { Component, effect, input, output } from '@angular/core';
+import { outputFromObservable } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { map } from 'rxjs';
 import { Button } from '../button/button';
 import { FormField } from '../form-field/form-field';
 import { createFieldFormGroup, syncFieldControls } from './field-controls';
@@ -19,6 +21,9 @@ export class RequestForm {
   readonly submitted = output<Record<string, string>>();
 
   protected readonly form = createFieldFormGroup();
+
+  /** Every value (including disabled fields) whenever the user changes one, or on Clear/reset(). */
+  readonly valueChanged = outputFromObservable(this.form.valueChanges.pipe(map(() => this.form.getRawValue())));
 
   constructor() {
     effect(() => syncFieldControls(this.form, this.fields()));

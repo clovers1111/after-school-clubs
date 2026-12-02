@@ -6,7 +6,9 @@ from sqlalchemy.orm import scoped_session
 
 from domain.TablesConstants import TablesConstants
 from domain.EventType import EventType
+from entity.ClubEntity import ClubEntity
 from entity.EventEntity import EventEntity
+from entity.LocationEntity import LocationEntity
 from entity.MembershipEntity import MembershipEntity
 
 
@@ -49,16 +51,22 @@ class EventRepository:
         )
         return list(self.session.scalars(query))
 
-    def create_event(self, 
-                     club_name: str, 
-                     location: int, 
-                     start: datetime, 
-                     end: datetime, 
+    def create_event(self,
+                     club_name: str,
+                     location: int,
+                     start: datetime,
+                     end: datetime,
                      event_type: EventType,
-                     description: str):
-        # starttime cannot exceed endtime
-        # event_type
-        
-        
-        event: EventEntity = EventEntity()
-        
+                     description: str | None):
+        with self.session.begin():
+            if self.session.get(ClubEntity, club_name) is None:
+                raise LookupError(f'Club "{club_name}" was not found.')
+            if self.session.get(LocationEntity, location) is None:
+                raise LookupError(f"Location {location} was not found.")
+
+            # The database rejects end <= start (chk_event_times) and overlapping events for the
+            # same club or location (triggers); those surface as SQLAlchemy errors to the caller.
+            event = EventEntity(club_name=club_name, location_id=location, start_time=start, end_time=end,
+                                event_type=event_type.value, description=description)
+            self.session.add(event)
+        return event

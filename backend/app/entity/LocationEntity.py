@@ -12,10 +12,10 @@ class LocationEntity(BaseEntity):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     location: Mapped[str] = mapped_column(String(100))
-    room_number: Mapped[str] = mapped_column("roomNumber", String(10),
+    room_number: Mapped[str] = mapped_column("roomNum", String(10),
                                              default="",
                                              server_default="")
 
     __table_args__ = (
-        UniqueConstraint('location', 'roomNumber'),
+        UniqueConstraint("location", "roomNum"),
     )

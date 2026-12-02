@@ -81,4 +81,51 @@ describe('RequestForm', () => {
     expect(nameInput().value).toBe('Chess');
     expect(el().querySelectorAll('select#type option').length).toBe(3);
   });
+
+  it('emits every value through valueChanged when the user edits a field', () => {
+    const values: Record<string, string>[] = [];
+    component.valueChanged.subscribe((v) => values.push(v));
+
+    type(nameInput(), 'Chess');
+
+    expect(values.at(-1)).toEqual({ name: 'Chess', type: 'meeting', description: '' });
+  });
+
+  it('disables and re-enables a field, still reporting its value', async () => {
+    fixture.componentRef.setInput('fields', [{ ...fields[0], disabled: true }, fields[1], fields[2]]);
+    await fixture.whenStable();
+    expect(nameInput().disabled).toBe(true);
+
+    fixture.componentRef.setInput('fields', fields);
+    await fixture.whenStable();
+    expect(nameInput().disabled).toBe(false);
+  });
+
+  it('clears a select value that is no longer among its options', async () => {
+    fixture.componentRef.setInput('fields', [fields[0], { ...fields[1], options: [{ label: 'Trip', value: 'trip' }] }, fields[2]]);
+    await fixture.whenStable();
+
+    expect(el().querySelector<HTMLSelectElement>('select#type')!.value).toBe('');
+  });
+
+  it('renders a datetime field with the shared date-time input, side by side when half width', async () => {
+    let value: Record<string, string> | undefined;
+    component.submitted.subscribe((v) => (value = v));
+    fixture.componentRef.setInput('fields', [
+      { key: 'start', label: 'Start', type: 'datetime', required: true, half: true },
+      { key: 'end', label: 'End', type: 'datetime', half: true },
+    ]);
+    await fixture.whenStable();
+
+    expect(el().querySelectorAll('app-form-field.half').length).toBe(2);
+    const date = el().querySelector<HTMLInputElement>('input#start')!;
+    const time = el().querySelector<HTMLInputElement>('input#start-time')!;
+    for (const [input, text] of [[date, '10/12/2026'], [time, '15:30']] as const) {
+      type(input, text);
+      input.dispatchEvent(new Event('blur'));
+    }
+    submit();
+
+    expect(value).toEqual({ start: '2026-12-10T15:30', end: '' });
+  });
 });

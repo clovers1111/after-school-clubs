@@ -16,4 +16,5 @@ class LocationRepository:
         self.session = session
 
     def find_all_locations(self):
-        return list(self.session.scalars(select(LocationEntity)))
+        return list(self.session.scalars(
+            select(LocationEntity).order_by(LocationEntity.location, LocationEntity.room_number)))

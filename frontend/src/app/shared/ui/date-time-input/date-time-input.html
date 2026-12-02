@@ -1,0 +1,24 @@
+<input
+  class="date-input"
+  type="text"
+  inputmode="numeric"
+  placeholder="dd/mm/yyyy"
+  aria-label="Date (dd/mm/yyyy)"
+  [id]="inputId() ?? null"
+  [value]="dateText()"
+  [disabled]="disabled()"
+  (input)="dateText.set($any($event.target).value)"
+  (blur)="onBlur()"
+/>
+<input
+  class="time-input"
+  type="text"
+  inputmode="numeric"
+  placeholder="hh:mm"
+  aria-label="Time (24-hour hh:mm)"
+  [id]="inputId() ? inputId() + '-time' : null"
+  [value]="timeText()"
+  [disabled]="disabled()"
+  (input)="timeText.set($any($event.target).value)"
+  (blur)="onBlur()"
+/>

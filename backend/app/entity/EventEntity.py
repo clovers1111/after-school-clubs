@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Optional
 
 from sqlalchemy import String, ForeignKey
 from sqlalchemy.orm import mapped_column, Mapped, relationship
@@ -18,7 +19,7 @@ class EventEntity(BaseEntity):
     start_time: Mapped[datetime] = mapped_column("startTime", primary_key=True)
     end_time: Mapped[datetime] = mapped_column("endTime")
     event_type: Mapped[str] = mapped_column("eventType", String(30))
-    description: Mapped[str] = mapped_column("description", String(50))
+    description: Mapped[Optional[str]] = mapped_column("description", String(50))
     location_id: Mapped[int] = mapped_column("locationId",
                                              ForeignKey(f"{TablesConstants.LOCATION}.id"))
 

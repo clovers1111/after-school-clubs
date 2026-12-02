@@ -8,8 +8,9 @@ export function createFieldFormGroup(): FieldFormGroup {
 }
 
 /**
- * Adds, removes and re-validates controls to match `fields`, keeping existing
- * values so a field-list update (e.g. options arriving) doesn't wipe user input.
+ * Adds, removes, re-validates and enables/disables controls to match `fields`, keeping existing
+ * values so a field-list update (e.g. options arriving) doesn't wipe user input. A select whose
+ * value is no longer among its options is cleared, e.g. a room after its location changes.
  */
 export function syncFieldControls(form: FieldFormGroup, fields: readonly RequestField[]): void {
   const keys = new Set(fields.map((field) => field.key));
@@ -21,12 +22,22 @@ export function syncFieldControls(form: FieldFormGroup, fields: readonly Request
 
   for (const field of fields) {
     const validators = validatorsFor(field);
-    const existing = form.controls[field.key];
-    if (existing) {
-      existing.setValidators(validators);
-      existing.updateValueAndValidity({ emitEvent: false });
+    let control = form.controls[field.key];
+    if (control) {
+      control.setValidators(validators);
+      control.updateValueAndValidity({ emitEvent: false });
     } else {
-      form.addControl(field.key, new FormControl(field.initialValue ?? '', { nonNullable: true, validators }));
+      control = new FormControl(field.initialValue ?? '', { nonNullable: true, validators });
+      form.addControl(field.key, control);
+    }
+
+    if (field.type === 'select' && control.value !== '' && !field.options?.some((o) => o.value === control.value)) {
+      control.setValue('', { emitEvent: false });
+    }
+    if (field.disabled && control.enabled) {
+      control.disable({ emitEvent: false });
+    } else if (!field.disabled && control.disabled) {
+      control.enable({ emitEvent: false });
     }
   }
 }
