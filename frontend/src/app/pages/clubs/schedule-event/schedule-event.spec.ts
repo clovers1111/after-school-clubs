@@ -36,9 +36,15 @@ describe('ScheduleEvent', () => {
       target.dispatchEvent(new Event('blur'));
     }
   };
+  /** Fills a date-time field's five parts: `day/month/year hour:minute`. */
   const enterDateTime = (key: string, date: string, time: string) => {
-    enter(input(key), date, true);
-    enter(input(`${key}-time`), time, true);
+    const [day, month, year] = date.split('/');
+    const [hour, minute] = time.split(':');
+    enter(input(key), day, true);
+    enter(input(`${key}-month`), month, true);
+    enter(input(`${key}-year`), year, true);
+    enter(input(`${key}-hour`), hour, true);
+    enter(input(`${key}-minute`), minute, true);
   };
   const submit = async () => {
     el().querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
@@ -79,8 +85,8 @@ describe('ScheduleEvent', () => {
     expect(labels).toEqual(['Location', 'Room', 'Event Type', 'Description', 'Start', 'End']);
     expect(optionLabels('location')).toEqual(['Select a location', 'Arts Building', 'Gym', 'Smith Hall']);
     expect(optionLabels('eventType')).toEqual(['Select an event type', 'Field Trip', 'Meeting']);
-    expect(input('start-time')).toBeTruthy();
-    expect(input('end-time')).toBeTruthy();
+    expect(input('start-minute')).toBeTruthy();
+    expect(input('end-minute')).toBeTruthy();
   });
 
   it("enables the room dropdown with that location's rooms, and disables it when there are none", async () => {
@@ -191,6 +197,6 @@ describe('ScheduleEvent', () => {
     expect(select('room').disabled).toBe(true);
     expect(input('description').value).toBe('');
     expect(input('start').value).toBe('');
-    expect(input('end-time').value).toBe('');
+    expect(input('end-minute').value).toBe('');
   });
 });

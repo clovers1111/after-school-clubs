@@ -1,7 +1,8 @@
 :host {
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: 0.5rem;
+    /* day / month / year, a gap, then hour / minute */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr) 0.25rem minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.4rem;
 }
 
 input {
@@ -12,6 +13,18 @@ input {
     border: 1px solid var(--color-border);
     border-radius: 10px;
     font: inherit;
+}
+
+/* Hide the number spinners; the fields are narrow. */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
 }
 
 input::placeholder {

@@ -1,11 +1,12 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { catchError, EMPTY, finalize, map, Observable, switchMap, tap } from 'rxjs';
+import { catchError, EMPTY, finalize, map, Observable, of, switchMap, tap } from 'rxjs';
 import { AdvisorApi, ClubApi, errorMessage, FacultyApi } from '../../shared/api';
 import type { RequestFieldOption } from '../../shared/ui';
 
 export interface NewClubRequest {
   clubName: string;
-  facultyId: number;
+  /** Optional: a club can be created without an advisor and get one later from its Members tab. */
+  facultyId: number | null;
 }
 
 export interface SubmitStatus {
@@ -49,12 +50,14 @@ export class AddClubFacade {
 
     return this.clubApi.create({ name: request.clubName }).pipe(
       switchMap(() =>
-        this.advisorApi.create({
-          faculty_id: request.facultyId,
-          club_name: request.clubName,
-          start_date: `${this.currentYear}-01-01`, // These shouldn't be hardcoded like this - should be handled by backend.
-          end_date: `${this.currentYear}-12-31`,
-        }),
+        request.facultyId === null
+          ? of(undefined)
+          : this.advisorApi.create({
+              faculty_id: request.facultyId,
+              club_name: request.clubName,
+              start_date: `${this.currentYear}-01-01`, // These shouldn't be hardcoded like this - should be handled by backend.
+              end_date: `${this.currentYear}-12-31`,
+            }),
       ),
       tap(() => this._status.set({ kind: 'success', message: `Club "${request.clubName}" was created.` })),
       map(() => undefined),

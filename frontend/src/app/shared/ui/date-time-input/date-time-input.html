@@ -1,24 +1,19 @@
-<input
-  class="date-input"
-  type="text"
-  inputmode="numeric"
-  placeholder="dd/mm/yyyy"
-  aria-label="Date (dd/mm/yyyy)"
-  [id]="inputId() ?? null"
-  [value]="dateText()"
-  [disabled]="disabled()"
-  (input)="dateText.set($any($event.target).value)"
-  (blur)="onBlur()"
-/>
-<input
-  class="time-input"
-  type="text"
-  inputmode="numeric"
-  placeholder="hh:mm"
-  aria-label="Time (24-hour hh:mm)"
-  [id]="inputId() ? inputId() + '-time' : null"
-  [value]="timeText()"
-  [disabled]="disabled()"
-  (input)="timeText.set($any($event.target).value)"
-  (blur)="onBlur()"
-/>
+@for (part of parts; track part.key) {
+  <input
+    type="number"
+    inputmode="numeric"
+    [class]="part.key + '-input'"
+    [id]="fieldId(part.key)"
+    [placeholder]="part.label"
+    [attr.aria-label]="part.label"
+    [min]="part.min"
+    [max]="part.max"
+    [value]="values()[part.key]"
+    [disabled]="disabled()"
+    (input)="onInput(part.key, $any($event.target).value)"
+    (blur)="onBlur()"
+  />
+  @if (part.key === 'year') {
+    <span class="separator" aria-hidden="true"></span>
+  }
+}

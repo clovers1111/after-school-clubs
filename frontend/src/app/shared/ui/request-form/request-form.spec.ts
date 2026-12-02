@@ -118,9 +118,9 @@ describe('RequestForm', () => {
     await fixture.whenStable();
 
     expect(el().querySelectorAll('app-form-field.half').length).toBe(2);
-    const date = el().querySelector<HTMLInputElement>('input#start')!;
-    const time = el().querySelector<HTMLInputElement>('input#start-time')!;
-    for (const [input, text] of [[date, '10/12/2026'], [time, '15:30']] as const) {
+    const parts = { start: '10', 'start-month': '12', 'start-year': '2026', 'start-hour': '15', 'start-minute': '30' };
+    for (const [id, text] of Object.entries(parts)) {
+      const input = el().querySelector<HTMLInputElement>(`input#${id}`)!;
       type(input, text);
       input.dispatchEvent(new Event('blur'));
     }

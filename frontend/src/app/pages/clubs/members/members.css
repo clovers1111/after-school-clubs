@@ -13,3 +13,8 @@
 .members-section h2 {
     margin: 0;
 }
+
+.no-advisor {
+    margin: 0;
+    color: var(--color-text-subtle);
+}
