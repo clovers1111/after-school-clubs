@@ -13,6 +13,10 @@ export class StudentPageFacade {
   readonly loading = this._loading.asReadonly();
   readonly error = this._error.asReadonly();
 
+  clearSearchError(): void {
+    this._error.set(null);
+  }
+
   /** Never errors: on failure it reports through `error` and emits an empty list. */
   searchByLastName(lastName: string): Observable<FindStudentResponse[]> {
     this._loading.set(true);

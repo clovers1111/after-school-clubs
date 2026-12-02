@@ -1,4 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { distinctUntilChanged, EMPTY, startWith, Subject, switchMap, timer } from 'rxjs';
 import type { FindStudentResponse } from '../../shared/api';
 import { Navbar, SearchPanel, StatusMessage } from '../../shared/ui';
 import type { NavItem, RequestField } from '../../shared/ui';
@@ -24,6 +26,7 @@ type StudentSection = (typeof SECTIONS)[number]['id'];
 })
 export class Student {
   protected readonly facade = inject(StudentPageFacade);
+  private readonly searches = new Subject<{ lastName: string; immediate: boolean }>();
 
   protected readonly searchFields: RequestField[] = [
     { key: 'lastName', label: 'Search by last name', placeholder: 'Enter last name', required: true },
@@ -38,9 +41,30 @@ export class Student {
     return SECTIONS.map((section) => ({ ...section, disabled }));
   });
 
-  protected onSearched(criteria: Record<string, string>): void {
-    this.selectedStudent.set(null);
-    this.facade.searchByLastName(criteria['lastName'].trim()).subscribe((students) => this.students.set(students));
+  constructor() {
+    this.searches.pipe(
+      startWith({ lastName: '', immediate: false }),
+      distinctUntilChanged((previous, current) =>
+        !current.immediate && previous.lastName === current.lastName,
+      ),
+      switchMap(({ lastName, immediate }) => {
+        this.selectedStudent.set(null);
+        this.students.set([]);
+        this.facade.clearSearchError();
+
+        if (!lastName) return EMPTY;
+        if (immediate) return this.facade.searchByLastName(lastName);
+
+        return timer(300).pipe(
+          switchMap(() => this.facade.searchByLastName(lastName)),
+        );
+      }),
+      takeUntilDestroyed(),
+    ).subscribe((students) => this.students.set(students));
+  }
+
+  protected onSearched(criteria: Record<string, string>, immediate: boolean): void {
+    this.searches.next({ lastName: criteria['lastName'].trim(), immediate });
   }
 
   protected onStudentSelected(student: FindStudentResponse): void {
