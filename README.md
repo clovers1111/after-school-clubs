@@ -38,13 +38,13 @@ git update-index --skip-worktree .\backend\config.ini
 
 ## Running
 
-1. In a Windows terminal, open the SSH tunnel and leave it running. Replace `YOUR_SSH_USERNAME` with your Rose login, and enter your SSH password when prompted.
+1. Open the SSH tunnel and leave it running. Replace `<username>` with your username, and enter your password when prompted.
 
 ```sh
-ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:3307:mysql.cs.uky.edu:3306 YOUR_SSH_USERNAME@rose.cs.uky.edu
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:3307:mysql.cs.uky.edu:3306 <username>@rose.cs.uky.edu
 ```
 
-2. In a second terminal, run Flask from the repo root. In `backend/config.ini`, use `host = 127.0.0.1` and `port = 3307` with your MySQL credentials and database name. Flask listens on port `5050`.
+2. In a second terminal, run Flask in .\backend\app\main.py. In `backend/config.ini`, use `host = 127.0.0.1` and `port = 3307` with your MySQL credentials and database name. Flask listens on port `5050`.
 
 ```sh
 python -B .\backend\app\main.py
@@ -57,9 +57,9 @@ cd .\frontend
 ng serve
 ```
 
-Open http://localhost:4200.
+4. Open http://localhost:4200.
 
-4. In a separate terminal, test Flask and MySQL. The first command should return `404 Not Found`, which confirms Flask is reachable without querying MySQL. The second should return `200 OK` with JSON if Flask can query MySQL.
+If something is not working, then in a separate terminal, test Flask and MySQL. The first command should return `404 Not Found`, which confirms Flask is reachable without querying MySQL. The second should return `200 OK` with JSON if Flask can query MySQL.
 
 ```sh
 curl.exe --noproxy "*" -i --connect-timeout 3 http://127.0.0.1:5050/

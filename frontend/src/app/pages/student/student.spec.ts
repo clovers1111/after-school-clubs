@@ -12,11 +12,20 @@ describe('Student', () => {
 
   const el = (): HTMLElement => fixture.nativeElement;
   const sectionButtons = (): HTMLButtonElement[] => Array.from(el().querySelectorAll('button.nav-item'));
-  const searchFor = async (lastName: string) => {
+  const typeLastName = (lastName: string) => {
     const input = el().querySelector<HTMLInputElement>('input#lastName')!;
     input.value = lastName;
     input.dispatchEvent(new Event('input'));
-    el().querySelector<HTMLButtonElement>('.search-button')!.click();
+  };
+
+  const searchFor = async (lastName: string) => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    try {
+      typeLastName(lastName);
+      vi.advanceTimersByTime(300);
+    } finally {
+      vi.useRealTimers();
+    }
     await fixture.whenStable();
   };
 
@@ -76,6 +85,26 @@ describe('Student', () => {
     await searchFor('');
 
     http.expectNone((req) => req.url === `${API}/students/find`);
+  });
+
+  it('searches immediately on Search and cancels the pending search as you type', () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    try {
+      const button = el().querySelector<HTMLButtonElement>('.search-button')!;
+      expect(button.disabled).toBe(false);
+      typeLastName('Smith');
+      http.expectNone((req) => req.url === `${API}/students/find`);
+
+      button.click();
+      http
+        .expectOne((req) => req.url === `${API}/students/find` && req.params.get('last_name') === 'Smith')
+        .flush([{ id: 3, grade: 9 }]);
+
+      vi.advanceTimersByTime(300);
+      http.expectNone((req) => req.url === `${API}/students/find`);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('enables the sections and shows Active Memberships for the selected student', async () => {
