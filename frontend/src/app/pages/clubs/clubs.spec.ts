@@ -38,6 +38,7 @@ describe('Clubs', () => {
           req.params.get('year') === CURRENT_YEAR,
       )
       .flush([]);
+    http.expectOne(`${API}/locations/find`).flush([]);
     await fixture.whenStable();
   };
 

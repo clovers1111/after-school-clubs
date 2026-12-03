@@ -1,10 +1,10 @@
 import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { finalize } from 'rxjs';
-import { AdvisorApi, errorMessage, FacultyApi, MembershipApi } from '../../../shared/api';
+import { finalize, forkJoin, map } from 'rxjs';
+import { AdvisorApi, errorMessage, FacultyApi, MembershipApi, PersonApi } from '../../../shared/api';
 import type { FindClubAdvisorResponse, FindClubMemberResponse } from '../../../shared/api';
 import { RequestForm, SelectableTable, StatusMessage } from '../../../shared/ui';
-import type { RequestField, StatusKind, TableColumn } from '../../../shared/ui';
+import type { RequestField, RequestFieldOption, StatusKind, TableColumn } from '../../../shared/ui';
 
 @Component({
   imports: [RequestForm, SelectableTable, StatusMessage],
@@ -16,6 +16,7 @@ export class Members {
   private readonly advisorApi = inject(AdvisorApi);
   private readonly membershipApi = inject(MembershipApi);
   private readonly facultyApi = inject(FacultyApi);
+  private readonly personApi = inject(PersonApi);
 
   readonly clubName = input.required<string>();
   readonly year = input.required<number>();
@@ -54,23 +55,31 @@ export class Members {
     () => !this.advisors.isLoading() && !this.advisors.error() && this.advisors.value().length === 0,
   );
 
-  // Faculty to choose from, fetched only while the add-advisor form is showing.
-  protected readonly faculty = rxResource({
+  // Faculty to choose from, labelled with their names; fetched only while the add-advisor form is showing.
+  protected readonly faculty = rxResource<RequestFieldOption[], true | undefined>({
     params: () => (this.needsAdvisor() ? true : undefined),
-    stream: () => this.facultyApi.findAll(),
+    stream: () =>
+      forkJoin({ faculty: this.facultyApi.findAll(), people: this.personApi.findAll() }).pipe(
+        map(({ faculty, people }) => {
+          const names = new Map(people.map((p) => [p.id, `${p.first_name} ${p.last_name}`]));
+          return faculty.map((member) => ({
+            value: String(member.id),
+            label: names.get(member.id) ?? `Faculty #${member.id}`,
+          }));
+        }),
+      ),
     defaultValue: [],
   });
 
   protected readonly advisorFields = computed<RequestField[]>(() => {
-    const faculty = this.faculty.error() ? [] : this.faculty.value();
+    const options = this.faculty.error() ? [] : this.faculty.value();
     return [
       {
         key: 'facultyId',
         label: 'Advisor',
         type: 'select',
         placeholder: this.faculty.isLoading() ? 'Loading advisors…' : 'Select an advisor',
-        // Same as Add Club: faculty only have IDs until the backend joins their names.
-        options: faculty.map((member) => ({ value: String(member.id), label: String(member.id) })),
+        options,
         required: true,
       },
     ];
@@ -102,7 +111,10 @@ export class Members {
         }),
       )
       .subscribe({
-        next: () => this.advisorStatus.set({ kind: 'success', message: `Added advisor ${facultyId} for ${year}.` }),
+        next: () => {
+          const name = this.faculty.value().find((o) => o.value === String(facultyId))?.label ?? `Faculty #${facultyId}`;
+          this.advisorStatus.set({ kind: 'success', message: `Added advisor ${name} for ${year}.` });
+        },
         error: (error: unknown) =>
           this.advisorStatus.set({ kind: 'error', message: `Could not add the advisor: ${errorMessage(error)}` }),
       });

@@ -3,7 +3,7 @@ from sqlalchemy import URL
 from sqlalchemy.exc import IntegrityError, OperationalError
 from flask_sqlalchemy import SQLAlchemy
 from configuration.DatabaseConfig import DatabaseConfig
-from controller import AdvisorController, ClubController, EventController, FacultyController, LocationController, MembershipController, StudentController
+from controller import AdvisorController, ClubController, EventController, FacultyController, LocationController, MembershipController, PersonController, StudentController
 from entity.BaseEntity import BaseEntity
 
 from repository.AdvisorRepository import AdvisorRepository
@@ -96,6 +96,7 @@ def init_app(config: DatabaseConfig):
     app.register_blueprint(MembershipController.create_membership_controller_bp(membership_repository, club_repository))
     app.register_blueprint(EventController.create_event_controller_bp(event_repository))
     app.register_blueprint(LocationController.create_location_controller_bp(location_repository))
+    app.register_blueprint(PersonController.create_person_controller_bp(person_repository))
 
 
     app.run(port=5050, debug=True)

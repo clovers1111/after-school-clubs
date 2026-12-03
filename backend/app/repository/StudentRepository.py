@@ -23,7 +23,7 @@ class StudentRepository:
         query = (
             select(StudentEntity)
             .join(StudentEntity.person)
-            .where(func.lower(PersonEntity.last_name).contains(last_name.lower(), autoescape=True))
+            .where(func.lower(PersonEntity.last_name) == last_name.lower())
             .order_by(StudentEntity.id)
         )
         return list(self.session.scalars(query))

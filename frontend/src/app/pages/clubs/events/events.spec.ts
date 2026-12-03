@@ -47,6 +47,8 @@ describe('Events', () => {
     fixture.componentRef.setInput('year', 2026);
     // Not whenStable(): the pending request keeps the fixture unstable until it's flushed.
     fixture.detectChanges();
+    // Location names for the table come from the location records.
+    http.expectOne(`${API}/locations/find`).flush([{ id: 4, location: 'Smith Hall', room_number: '202' }]);
   });
 
   afterEach(() => http.verify());
@@ -55,7 +57,7 @@ describe('Events', () => {
     eventsReq('Chess').flush([event]);
     await fixture.whenStable();
 
-    expect(bodyText()).toEqual(['Meeting Weekly practice 2026-03-01T15:00:00 2026-03-01T16:00:00 4']);
+    expect(bodyText()).toEqual(['Meeting 2026-03-01T15:00:00 2026-03-01T16:00:00 Smith Hall (202)']);
   });
 
   it('shows an empty message when the club has no events that year', async () => {

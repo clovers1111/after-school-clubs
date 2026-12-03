@@ -118,6 +118,11 @@ describe('Members', () => {
 
   describe('when the club has no advisor for the year', () => {
     const facultyReq = () => http.expectOne(`${API}/faculty`);
+    const peopleReq = () => http.expectOne(`${API}/people/find`);
+    const people = [
+      { id: 7, first_name: 'Ada', last_name: 'Lovelace' },
+      { id: 9, first_name: 'Grace', last_name: 'Hopper' },
+    ];
     const createReq = () => http.expectOne((req) => req.method === 'POST' && req.url === `${API}/advisors/create`);
     const facultySelect = () => el().querySelector<HTMLSelectElement>('select#facultyId')!;
     // Lets a flushed response land, then runs effects so a resource whose params just changed
@@ -136,6 +141,7 @@ describe('Members', () => {
         { id: 7, department: 'Math' },
         { id: 9, department: 'Art' },
       ]);
+      peopleReq().flush(people);
       await fixture.whenStable();
     });
 
@@ -146,14 +152,14 @@ describe('Members', () => {
       fixture.detectChanges();
     };
 
-    it('replaces the advisor table with a form listing the faculty', () => {
+    it('replaces the advisor table with a form listing the faculty by name', () => {
       expect(tables().length).toBe(1);
       expect(bodyText(tables()[0])).toEqual(['3 Sam Smith 9 2026-01-15 2026-06-01']);
       expect(el().querySelector('.no-advisor')?.textContent).toContain('This club has no advisor for 2026.');
       expect(Array.from(facultySelect().options).map((o) => o.textContent?.trim())).toEqual([
         'Select an advisor',
-        '7',
-        '9',
+        'Ada Lovelace',
+        'Grace Hopper',
       ]);
       expect(el().querySelector('button[type="submit"]')?.textContent?.trim()).toBe('Add Advisor');
     });
@@ -177,7 +183,7 @@ describe('Members', () => {
       expect(el().querySelector('select#facultyId')).toBeNull();
       expect(bodyText(tables()[0])).toEqual(['Ada Lovelace 2026-01-01 2026-12-31']);
       expect(el().querySelector('app-status-message[data-kind="success"]')?.textContent).toContain(
-        'Added advisor 9 for 2026.',
+        'Added advisor Grace Hopper for 2026.',
       );
     });
 
@@ -192,6 +198,7 @@ describe('Members', () => {
       advisorReq('Chess').flush([]);
       await settle();
       facultyReq().flush([{ id: 7, department: 'Math' }]);
+      peopleReq().flush(people);
       await fixture.whenStable();
 
       expect(el().querySelector('app-status-message[data-kind="error"]')?.textContent).toContain(

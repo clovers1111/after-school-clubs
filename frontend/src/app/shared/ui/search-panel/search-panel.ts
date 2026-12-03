@@ -1,5 +1,5 @@
 import { Component, computed, effect, input, output, untracked } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Button } from '../button/button';
 import { FormField } from '../form-field/form-field';
@@ -16,12 +16,10 @@ export class SearchPanel<T extends object> {
   readonly searchFields = input.required<readonly RequestField[]>();
   readonly resultsLabel = input.required<string>();
   readonly results = input<readonly T[]>([]);
-  readonly searchOnType = input(false);
   /** Property on each result shown in the results dropdown. */
   readonly labelKey = input.required<keyof T & string>();
 
   readonly searched = output<Record<string, string>>();
-  readonly criteriaChanged = output<Record<string, string>>();
   readonly resultSelected = output<T>();
 
   protected readonly form = createFieldFormGroup();
@@ -46,12 +44,6 @@ export class SearchPanel<T extends object> {
 
   constructor() {
     effect(() => syncFieldControls(this.form, this.searchFields()));
-
-    this.form.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
-      if (this.searchOnType()) {
-        this.criteriaChanged.emit(this.form.getRawValue());
-      }
-    });
 
     // New results invalidate any earlier pick.
     effect(() => {
