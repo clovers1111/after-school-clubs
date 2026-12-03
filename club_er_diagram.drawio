@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Club ER" id="club-er">
-    <mxGraphModel dx="1003" dy="641" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="650" math="0" shadow="0">
+    <mxGraphModel dx="1030" dy="658" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="650" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -52,14 +52,14 @@
         <mxCell id="e_fac_adv" edge="1" parent="1" source="faculty" style="html=1;endArrow=none;strokeWidth=2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endFill=0;startArrow=none;startFill=0;" target="advisor">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_adv_club" edge="1" parent="1" source="advisor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endFill=0;" target="club">
+        <mxCell id="e_adv_club" edge="1" parent="1" source="advisor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endFill=0;" target="club">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_stu_mem" edge="1" parent="1" source="student" style="html=1;endArrow=none;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=none;startFill=0;" target="membership">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_mem_club" edge="1" parent="1" source="membership" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endFill=0;" target="club">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_mem_club" edge="1" parent="1" source="membership" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endFill=0;" target="club">
+          <mxGeometry relative="1" x="0.0039" as="geometry" />
         </mxCell>
         <mxCell id="e_adv_s" edge="1" parent="1" source="advisor" style="html=1;endArrow=none;dashed=1;strokeColor=#3b82f6;exitX=0.2;exitY=0.75;exitDx=0;exitDy=0;" target="adv_start">
           <mxGeometry relative="1" as="geometry" />
