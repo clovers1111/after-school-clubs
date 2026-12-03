@@ -15,8 +15,7 @@ const SECTIONS = [
 
 type ClubSection = (typeof SECTIONS)[number]['id'];
 
-const CURRENT_YEAR = new Date().getFullYear();
-const YEARS = Array.from({ length: 5 }, (_, i) => String(CURRENT_YEAR - i));
+const CURRENT_YEAR = String(new Date().getFullYear());
 
 @Component({
   imports: [Navbar, SearchPanel, StatusMessage, Events, Members, ScheduleEvent],
@@ -32,17 +31,19 @@ export class Clubs {
     {
       key: 'year',
       label: 'Search by year',
-      type: 'select',
-      options: YEARS.map((year) => ({ label: year, value: year })),
-      initialValue: YEARS[0],
+      placeholder: 'YYYY',
+      initialValue: CURRENT_YEAR,
       required: true,
+      maxLength: 4,
+      pattern: '[0-9]{4}',
+      inputMode: 'numeric',
     },
   ];
 
   protected readonly clubs = signal<FindClubByYearResponse[]>([]);
   protected readonly selectedClub = signal<FindClubByYearResponse | null>(null);
   /** Year of the search that produced the current results. */
-  protected readonly searchedYear = signal(Number(YEARS[0]));
+  protected readonly searchedYear = signal(Number(CURRENT_YEAR));
   protected readonly activeSection = signal<ClubSection>('events');
 
   protected readonly navItems = computed<NavItem[]>(() => {

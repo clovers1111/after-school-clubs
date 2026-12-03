@@ -23,6 +23,13 @@
     <app-date-time-input [inputId]="f.key" [formControl]="control()" />
   }
   @default {
-    <input [id]="f.key" [type]="f.type ?? 'text'" [formControl]="control()" [placeholder]="f.placeholder ?? ''">
+    <input
+      [id]="f.key"
+      [type]="f.type ?? 'text'"
+      [formControl]="control()"
+      [placeholder]="f.placeholder ?? ''"
+      [attr.maxlength]="f.maxLength ?? null"
+      [attr.inputmode]="f.inputMode ?? null"
+    >
   }
 }

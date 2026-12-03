@@ -50,5 +50,8 @@ function validatorsFor(field: RequestField): ValidatorFn[] {
   if (field.maxLength !== undefined) {
     validators.push(Validators.maxLength(field.maxLength));
   }
+  if (field.pattern !== undefined) {
+    validators.push(Validators.pattern(field.pattern));
+  }
   return validators;
 }

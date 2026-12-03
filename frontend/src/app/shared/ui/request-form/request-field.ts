@@ -27,6 +27,10 @@ export interface RequestField {
   initialValue?: string;
   required?: boolean;
   maxLength?: number;
+  /** Regular expression the whole value must match. */
+  pattern?: string;
+  /** On-screen keyboard hint for text inputs. */
+  inputMode?: 'text' | 'numeric';
   disabled?: boolean;
   /** Take half the form's width, so two consecutive half fields sit side by side. */
   half?: boolean;
