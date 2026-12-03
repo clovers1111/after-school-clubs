@@ -1,11 +1,11 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Club ER" id="club-er">
-    <mxGraphModel dx="1003" dy="641" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="650" math="0" shadow="0">
+    <mxGraphModel dx="1003" dy="641" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="650" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="person" parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=top;fontSize=13;" value="&lt;b&gt;Person&lt;/b&gt;&lt;br&gt;&lt;u&gt;ID&lt;/u&gt;&lt;br&gt;firstName&lt;br&gt;lastName&lt;br&gt;address" vertex="1">
-          <mxGeometry height="130" width="130" x="335" y="15" as="geometry" />
+        <mxCell id="person" parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=top;fontSize=13;" value="&lt;b&gt;Person&lt;/b&gt;&lt;br&gt;&lt;u&gt;ID&lt;/u&gt;&lt;br&gt;firstName&lt;br&gt;lastName" vertex="1">
+          <mxGeometry height="100" width="130" x="335" y="15" as="geometry" />
         </mxCell>
         <mxCell id="faculty" parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=top;fontSize=13;" value="&lt;b&gt;Faculty&lt;/b&gt;&lt;br&gt;department" vertex="1">
           <mxGeometry height="60" width="100" x="276" y="222" as="geometry" />
@@ -16,17 +16,11 @@
         <mxCell id="club" parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=top;fontSize=13;" value="&lt;b&gt;Club&lt;/b&gt;&lt;br&gt;clubName" vertex="1">
           <mxGeometry height="50" width="100" x="361" y="350" as="geometry" />
         </mxCell>
-        <mxCell id="meeting" parent="1" style="whiteSpace=wrap;html=1;align=center;" value="" vertex="1">
+        <mxCell id="event" parent="1" style="whiteSpace=wrap;html=1;align=center;" value="" vertex="1">
           <mxGeometry height="143" width="143" x="63" y="406" as="geometry" />
         </mxCell>
-        <mxCell id="meeting_inner" parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=top;fontSize=13;" value="&lt;b&gt;Meeting&lt;/b&gt;&lt;br&gt;&lt;u&gt;startTime&lt;/u&gt;&lt;br&gt;endTime&lt;br&gt;&lt;u&gt;classroomNum&lt;/u&gt;" vertex="1">
+        <mxCell id="event_inner" parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=top;fontSize=13;" value="&lt;b&gt;Event&lt;/b&gt;&lt;br&gt;&lt;u&gt;startTime&lt;/u&gt;&lt;br&gt;endTime&lt;br&gt;eventType&lt;br&gt;description" vertex="1">
           <mxGeometry height="131" width="131" x="69" y="412" as="geometry" />
-        </mxCell>
-        <mxCell id="trips" parent="1" style="whiteSpace=wrap;html=1;align=center;" value="" vertex="1">
-          <mxGeometry height="143" width="143" x="623" y="405" as="geometry" />
-        </mxCell>
-        <mxCell id="trips_inner" parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=top;fontSize=13;" value="&lt;b&gt;FieldTrips&lt;/b&gt;&lt;br&gt;&lt;u&gt;startTime&lt;/u&gt;&lt;br&gt;endTime&lt;br&gt;&lt;u&gt;location&lt;/u&gt;" vertex="1">
-          <mxGeometry height="131" width="131" x="629" y="411" as="geometry" />
         </mxCell>
         <mxCell id="advisor" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=13;strokeWidth=2;" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;Advisor&lt;/font&gt;" vertex="1">
           <mxGeometry height="60" width="74" x="122" y="235" as="geometry" />
@@ -34,11 +28,8 @@
         <mxCell id="membership" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=13;strokeWidth=2;" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;Membership&lt;/font&gt;" vertex="1">
           <mxGeometry height="60" width="74" x="601" y="235" as="geometry" />
         </mxCell>
-        <mxCell id="ident_meeting" parent="1" style="shape=rhombus;double=1;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;strokeWidth=2;" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;Holds&lt;/font&gt;" vertex="1">
+        <mxCell id="ident_event" parent="1" style="shape=rhombus;double=1;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;strokeWidth=2;" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;Holds&lt;/font&gt;" vertex="1">
           <mxGeometry height="50" width="69" x="262" y="437" as="geometry" />
-        </mxCell>
-        <mxCell id="ident_trips" parent="1" style="shape=rhombus;double=1;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;strokeWidth=2;" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;Has&lt;/font&gt;" vertex="1">
-          <mxGeometry height="50" width="69" x="480" y="437" as="geometry" />
         </mxCell>
         <mxCell id="adv_start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;startDate&lt;/font&gt;" vertex="1">
           <mxGeometry height="34" width="92" x="50" y="320" as="geometry" />
@@ -82,16 +73,36 @@
         <mxCell id="e_mem_e" edge="1" parent="1" source="membership" style="html=1;endArrow=none;dashed=1;strokeColor=#3b82f6;exitX=0.8;exitY=0.75;exitDx=0;exitDy=0;" target="mem_end">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_club_im" edge="1" parent="1" source="club" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=2;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;startArrow=open;startFill=0;" target="ident_meeting">
+        <mxCell id="e_club_holds" edge="1" parent="1" source="club" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=2;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;startArrow=open;startFill=0;" target="ident_event">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_club_it" edge="1" parent="1" source="club" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=2;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=open;startFill=0;" target="ident_trips">
+        <mxCell id="e_holds_event" edge="1" parent="1" source="ident_event" style="shape=link;html=1;endArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="event">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_im_meeting" edge="1" parent="1" source="ident_meeting" style="shape=link;html=1;endArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="meeting">
+        <mxCell id="location" parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=top;fontSize=13;" value="&lt;b&gt;Location&lt;/b&gt;&lt;br&gt;&lt;u&gt;ID&lt;/u&gt;&lt;br&gt;location&lt;br&gt;roomNum" vertex="1">
+          <mxGeometry height="80" width="120" x="630" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="lives_at" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=13;strokeWidth=2;" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;Lives At&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="74" x="540" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="held_at" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=13;strokeWidth=2;" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;Held At&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="74" x="390" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="e_person_lives" edge="1" parent="1" source="person" style="html=1;endArrow=none;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=none;startFill=0;" target="lives_at">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_it_trips" edge="1" parent="1" source="ident_trips" style="shape=link;html=1;endArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="trips">
+        <mxCell id="e_lives_loc" edge="1" parent="1" source="lives_at" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endFill=0;" target="location">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="65" />
+              <mxPoint x="790" y="485" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_event_held" edge="1" parent="1" source="event" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=none;startFill=0;" target="held_at">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_held_loc" edge="1" parent="1" source="held_at" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endFill=0;" target="location">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
