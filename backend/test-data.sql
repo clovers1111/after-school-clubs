@@ -60,29 +60,29 @@ INSERT INTO Club (clubName) VALUES
 ('Book Club');   -- no events, no advisor: tests outer joins
 
 INSERT INTO Membership (studentID, clubName, startDate, endDate) VALUES
-(6,  'Chess Club',    '2025-09-01', '2026-06-01'),
-(6,  'Robotics Club', '2025-09-01', '2026-06-01'),
-(7,  'Chess Club',    '2025-09-01', '2026-06-01'),
-(7,  'Chess Club',    '2026-09-01', '2027-06-01'),  -- same student rejoins
-(8,  'Robotics Club', '2025-09-01', '2026-06-01'),
-(9,  'Drama Club',    '2025-09-01', '2026-06-01'),
-(9,  'Debate Team',   '2025-09-01', '2026-06-01'),
-(10, 'Debate Team',   '2025-09-01', '2026-06-01'),
-(11, 'Drama Club',    '2025-09-01', '2026-06-01'),
-(11, 'Robotics Club', '2025-09-01', '2026-06-01'),
-(11, 'Chess Club',    '2025-09-01', '2026-06-01'),  -- student in 3 clubs
-(12, 'Robotics Club', '2025-09-01', '2026-06-01'),
-(13, 'Chess Club',    '2025-09-01', '2026-06-01'),
-(14, 'Drama Club',    '2025-09-01', '2026-06-01'),
-(14, 'Book Club',     '2025-09-01', '2026-06-01');
+(6,  'Chess Club',    '2025-01-01', '2025-12-31'),
+(6,  'Robotics Club', '2025-01-01', '2025-12-31'),
+(7,  'Chess Club',    '2025-01-01', '2025-12-31'),
+(7,  'Chess Club',    '2026-01-01', '2026-12-31'),  -- same student rejoins
+(8,  'Robotics Club', '2025-01-01', '2025-12-31'),
+(9,  'Drama Club',    '2025-01-01', '2025-12-31'),
+(9,  'Debate Team',   '2025-01-01', '2025-12-31'),
+(10, 'Debate Team',   '2025-01-01', '2025-12-31'),
+(11, 'Drama Club',    '2025-01-01', '2025-12-31'),
+(11, 'Robotics Club', '2025-01-01', '2025-12-31'),
+(11, 'Chess Club',    '2025-01-01', '2025-12-31'),  -- student in 3 clubs
+(12, 'Robotics Club', '2025-01-01', '2025-12-31'),
+(13, 'Chess Club',    '2025-01-01', '2025-12-31'),
+(14, 'Drama Club',    '2025-01-01', '2025-12-31'),
+(14, 'Book Club',     '2025-01-01', '2025-12-31');
 -- Student 15 (Olivia) is in no clubs: tests students without memberships
 
 INSERT INTO Advisor (facultyID, clubName, startDate, endDate) VALUES
-(1, 'Robotics Club', '2025-09-01', '2026-06-01'),
-(2, 'Chess Club',    '2025-09-01', '2026-06-01'),
-(2, 'Debate Team',   '2025-09-01', '2026-06-01'),   -- faculty advising 2 clubs
-(5, 'Drama Club',    '2025-09-01', '2026-06-01'),
-(3, 'Drama Club',    '2026-09-01', '2027-06-01');
+(1, 'Robotics Club', '2025-01-01', '2025-12-31'),
+(2, 'Chess Club',    '2025-01-01', '2025-12-31'),
+(2, 'Debate Team',   '2025-01-01', '2025-12-31'),   -- faculty advising 2 clubs
+(5, 'Drama Club',    '2025-01-01', '2025-12-31'),
+(3, 'Drama Club',    '2026-01-01', '2026-12-31');
 -- Faculty 4 (Dmitri) advises nothing; Book Club has no advisor
 
 INSERT INTO Event (clubName, startTime, endTime, eventType, description, locationID) VALUES
