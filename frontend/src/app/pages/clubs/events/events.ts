@@ -23,7 +23,6 @@ export class Events {
 
   protected readonly eventColumns: TableColumn<EventRow>[] = [
     { key: 'event_type', header: 'Type' },
-    { key: 'description', header: 'Description' },
     { key: 'start_time', header: 'Start' },
     { key: 'end_time', header: 'End' },
     { key: 'location', header: 'Location' },

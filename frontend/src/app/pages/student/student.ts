@@ -1,6 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { distinctUntilChanged, EMPTY, startWith, Subject, switchMap, timer } from 'rxjs';
+import { rxResource } from '@angular/core/rxjs-interop';
 import { PersonApi } from '../../shared/api';
 import type { FindStudentResponse } from '../../shared/api';
 import { Navbar, SearchPanel, StatusMessage } from '../../shared/ui';
@@ -31,7 +30,6 @@ type StudentResult = FindStudentResponse & { name: string };
 export class Student {
   protected readonly facade = inject(StudentPageFacade);
   private readonly personApi = inject(PersonApi);
-  private readonly searches = new Subject<{ lastName: string; immediate: boolean }>();
 
   protected readonly searchFields: RequestField[] = [
     { key: 'lastName', label: 'Search by last name', placeholder: 'Enter last name', required: true },
@@ -55,30 +53,9 @@ export class Student {
     return SECTIONS.map((section) => ({ ...section, disabled }));
   });
 
-  constructor() {
-    this.searches.pipe(
-      startWith({ lastName: '', immediate: false }),
-      distinctUntilChanged((previous, current) =>
-        !current.immediate && previous.lastName === current.lastName,
-      ),
-      switchMap(({ lastName, immediate }) => {
-        this.selectedStudent.set(null);
-        this.students.set([]);
-        this.facade.clearSearchError();
-
-        if (!lastName) return EMPTY;
-        if (immediate) return this.facade.searchByLastName(lastName);
-
-        return timer(300).pipe(
-          switchMap(() => this.facade.searchByLastName(lastName)),
-        );
-      }),
-      takeUntilDestroyed(),
-    ).subscribe((students) => this.students.set(students));
-  }
-
-  protected onSearched(criteria: Record<string, string>, immediate: boolean): void {
-    this.searches.next({ lastName: criteria['lastName'].trim(), immediate });
+  protected onSearched(criteria: Record<string, string>): void {
+    this.selectedStudent.set(null);
+    this.facade.searchByLastName(criteria['lastName'].trim()).subscribe((students) => this.students.set(students));
   }
 
   protected onStudentSelected(student: StudentResult): void {

@@ -57,7 +57,7 @@ describe('Events', () => {
     eventsReq('Chess').flush([event]);
     await fixture.whenStable();
 
-    expect(bodyText()).toEqual(['Meeting Weekly practice 2026-03-01T15:00:00 2026-03-01T16:00:00 Smith Hall (202)']);
+    expect(bodyText()).toEqual(['Meeting 2026-03-01T15:00:00 2026-03-01T16:00:00 Smith Hall (202)']);
   });
 
   it('shows an empty message when the club has no events that year', async () => {

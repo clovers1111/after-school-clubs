@@ -53,7 +53,7 @@ describe('UpcomingEvents', () => {
     upcomingReq(3).flush([event]);
     await fixture.whenStable();
 
-    expect(bodyText()).toEqual(['Chess Meeting Weekly practice 2026-12-10T15:00:00 2026-12-10T16:00:00 Smith Hall (202)']);
+    expect(bodyText()).toEqual(['Chess Meeting 2026-12-10T15:00:00 2026-12-10T16:00:00 Smith Hall (202)']);
   });
 
   it('shows an empty message when there are no upcoming events', async () => {

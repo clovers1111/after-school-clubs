@@ -7,12 +7,10 @@
   >
     <app-search-panel
       [searchFields]="searchFields"
-      [searchOnType]="true"
       resultsLabel="Student"
       labelKey="name"
       [results]="results()"
-      (criteriaChanged)="onSearched($event, false)"
-      (searched)="onSearched($event, true)"
+      (searched)="onSearched($event)"
       (resultSelected)="onStudentSelected($event)"
     />
   </app-navbar>
