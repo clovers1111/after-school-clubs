@@ -14,7 +14,7 @@ This is the GitHub repo for our group to track changes to our final project for 
 python -m pip install -r requirements.txt
 ```
 
-2. Download node js at https://nodejs.org/en/download.
+2. Download [Node.js](https://nodejs.org/en/download).
 
 3. In a terminal in the frontend directory, run:
 
@@ -22,15 +22,15 @@ python -m pip install -r requirements.txt
 npm install
 ```
 
-4. Update backend/config.ini with your database credentials.
+4. Update `backend\config.ini` with your database credentials.
 
-5. Open your VM directly and run the code in backend/example.sql.
+5. Open your VM directly and run the code in `backend\example.sql`.
 
-Optional: also run backend/test-data.sql in the VM for preset data.
+Optional: also run `backend\test-data.sql` in the VM for preset data.
 
 ### If you are making changes
 
-Run this command from the repo root so that you can put your username and password in config.ini without git recognizing the changes and risk committing them.
+Run this command from the repo root so that you can put your username and password in `backend\config.ini` without git recognizing the changes and risk committing them.
 
 ```sh
 git update-index --skip-worktree .\backend\config.ini
@@ -44,7 +44,7 @@ git update-index --skip-worktree .\backend\config.ini
 ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:3307:mysql.cs.uky.edu:3306 <username>@rose.cs.uky.edu
 ```
 
-2. In a second terminal, run Flask in .\backend\app\main.py. In `backend/config.ini`, use `host = 127.0.0.1` and `port = 3307` with your MySQL credentials and database name. Flask listens on port `5050`.
+2. In a second terminal, run Flask by running `.\backend\app\main.py`. In `backend\config.ini`, use `host = 127.0.0.1` and `port = 3307` with your MySQL credentials and database name. Flask listens on port `5050`.
 
 ```sh
 python -B .\backend\app\main.py
